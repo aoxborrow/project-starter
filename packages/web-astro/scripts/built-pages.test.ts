@@ -26,6 +26,10 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
   write('_astro/island.js', `import"./shared.js";${script(5)}`);
   write('_astro/client.js', script(5));
   write('index.html', '<script type="module" src="/_astro/page.js?v=1"></script>');
+  write(
+    'blog/relative.html',
+    '<script src="../_astro/shared.js"></script><script src="https://example.com/x.js"></script>'
+  );
   write('blog/plain.html', '<p>No script</p><script type="application/ld+json">{}</script>');
   write('inline.html', `<script type="module">import"/_astro/shared.js";${script(3)}</script>`);
   write(
@@ -34,8 +38,9 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
   );
 
   const js = Object.fromEntries(measure(dist).map(page => [page.route, Math.round(page.js)]));
-  expect(Object.keys(js)).toEqual(['/', '/blog/plain', '/inline', '/island']);
+  expect(Object.keys(js)).toEqual(['/', '/blog/plain', '/blog/relative', '/inline', '/island']);
   expect(js['/blog/plain']).toBe(0);
+  expect(js['/blog/relative']).toBeGreaterThanOrEqual(20);
   expect(js['/']).toBeGreaterThanOrEqual(30);
   expect(js['/']).toBeLessThan(40);
   expect(js['/inline']).toBeGreaterThanOrEqual(23);
