@@ -21,7 +21,7 @@ const SCRIPT_FILES = /<(?:script|astro-island)\b[^>]*>|<link\b[^>]*rel="modulepr
 const FILE = /\s(?:src|href|component-url|renderer-url|before-hydration-url)="([^"]+)"/g;
 // A script written into the page, but for one that only holds data
 const INLINE_SCRIPT =
-  /<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g;
+  /<script(?![^>]*\bsrc=)(?![^>]*\stype="(?!module"|text\/javascript"))[^>]*>([\s\S]*?)<\/script>/g;
 
 // The built pages: the address of each, and its HTML
 export function readPages(dist: string): { route: string; html: string }[] {
@@ -56,10 +56,12 @@ export function measure(dist: string): PageWeight[] {
 
   return readPages(dist).map(({ route, html }) => {
     const scripts = new Map<string, number>();
-    for (const [tag] of html.matchAll(SCRIPT_FILES)) {
+    // A script in a comment doesn't load
+    const live = html.replace(/<!--[\s\S]*?-->/g, '');
+    for (const [tag] of live.matchAll(SCRIPT_FILES)) {
       for (const [, address = ''] of tag.matchAll(FILE)) add(address, SITE + route, scripts);
     }
-    const inline = [...html.matchAll(INLINE_SCRIPT)].map(match => match[1]).join('\n');
+    const inline = [...live.matchAll(INLINE_SCRIPT)].map(match => match[1]).join('\n');
     addImports(inline, SITE + route, scripts);
     const js = [...scripts.values()].reduce((sum, size) => sum + size, inline ? kb(inline) : 0);
     return { route, js, html: kb(html) };
