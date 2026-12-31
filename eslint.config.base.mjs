@@ -8,7 +8,7 @@ const ignores = [
   '**/node_modules/**',
   '**/.next/**',
   '**/.astro/**',
-  // Only at the top of the package: a source folder named build or dist is linted
+  // Only at the top of the package: a source folder named build, dist or out is linted
   'out/**',
   'dist/**',
   'build/**',
