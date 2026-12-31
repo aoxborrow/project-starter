@@ -1,0 +1,197 @@
+{
+  "accordion": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "alert": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "alert-dialog": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "avatar": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "badge": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "breadcrumb": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "button": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "button-group": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "calendar": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "card": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "chart": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "checkbox": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "combobox": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "dialog": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "dropdown-menu": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "empty": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "field": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "input": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "input-group": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "item": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "kbd": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-30"
+  },
+  "label": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "native-select": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "progress": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "radio-group": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "select": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "separator": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "sheet": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "sidebar": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "skeleton": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "slider": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "spinner": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "switch": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "table": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "tabs": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "textarea": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "toggle": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "toggle-group": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  },
+  "tooltip": {
+    "style": "base-vega",
+    "cli": "shadcn@4.24.1",
+    "added": "2026-12-24"
+  }
+}

@@ -13,8 +13,9 @@ import { createInterface } from 'node:readline/promises';
 
 // The packages each flavor is made of. Its web-<flavor> becomes web
 const FLAVORS: Record<string, string[]> = {
-  nextjs: ['web-nextjs', 'backend', 'shared'],
-  astro: ['web-astro', 'edge', 'shared'],
+  'nextjs': ['web-nextjs', 'backend', 'shared'],
+  'astro': ['web-astro', 'edge', 'shared'],
+  'astro-react': ['web-astro-react', 'edge', 'shared'],
 };
 
 // What stays behind, as paths from the starter's root: what is about the starter itself, and what

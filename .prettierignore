@@ -12,4 +12,4 @@ packages/*/dist
 docs
 
 # Stock shadcn components as the CLI wrote them
-packages/*/components/ui/.upstream
+packages/**/components/ui/.upstream

@@ -380,7 +380,46 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/runtime@npm:^0.1.6, @astrojs/runtime@npm:^0.1.7":
+"@astrojs/react-renderer@npm:^0.1.6":
+  version: 0.1.6
+  resolution: "@astrojs/react-renderer@npm:0.1.6"
+  dependencies:
+    "@astrojs/internal-helpers": "npm:^0.14.1"
+    "@astrojs/runtime": "npm:^0.1.5"
+    "@vitejs/plugin-react": "npm:^6.3.1"
+    entities: "npm:^9.0.0"
+    ultrahtml: "npm:^1.7.0"
+  peerDependencies:
+    "@types/react": ^17.0.50 || ^18.0.21 || ^19.0.0
+    "@types/react-dom": ^17.0.17 || ^18.0.6 || ^19.0.0
+    react: ^17.0.2 || ^18.0.0 || ^19.0.0
+    react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/3fa0f039ffc07a4553a82e185dd98164f78a81961ca554f1f22122fbb12b6919bc6cc15a3f8c916ab9b2e0dbbb8f3b917b0290f1faa108c01226449ae4bda91b
+  languageName: node
+  linkType: hard
+
+"@astrojs/react@npm:^7.1.11":
+  version: 7.1.11
+  resolution: "@astrojs/react@npm:7.1.11"
+  dependencies:
+    "@astrojs/internal-helpers": "npm:^0.14.1"
+    "@astrojs/react-renderer": "npm:^0.1.6"
+    "@vitejs/plugin-react": "npm:^6.3.1"
+  peerDependencies:
+    "@types/react": ^17.0.50 || ^18.0.21 || ^19.0.0
+    "@types/react-dom": ^17.0.17 || ^18.0.6 || ^19.0.0
+    astro: ^7.4.9
+    oxc-transform-react: ">=0.145.0 <0.157.0"
+    react: ^17.0.2 || ^18.0.0 || ^19.0.0
+    react-dom: ^17.0.2 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    oxc-transform-react:
+      optional: true
+  checksum: 10c0/cc82c770cc3653b5b9eb13294d2f97c6b5d4edfdb714f06b4e6fbcf29ff01b47a3d091ca295ce4db37bea0fdc6ca58d7a497577280c29a439c5a81092280c72f
+  languageName: node
+  linkType: hard
+
+"@astrojs/runtime@npm:^0.1.5, @astrojs/runtime@npm:^0.1.6, @astrojs/runtime@npm:^0.1.7":
   version: 0.1.7
   resolution: "@astrojs/runtime@npm:0.1.7"
   dependencies:
@@ -2263,6 +2302,46 @@ __metadata:
   resolution: "@new-project/shared@workspace:packages/shared"
   dependencies:
     zod: "npm:^4.6.7"
+  languageName: unknown
+  linkType: soft
+
+"@new-project/web-astro-react@workspace:packages/web-astro-react":
+  version: 0.0.0-use.local
+  resolution: "@new-project/web-astro-react@workspace:packages/web-astro-react"
+  dependencies:
+    "@astrojs/check": "npm:^0.9.12"
+    "@astrojs/react": "npm:^7.1.11"
+    "@base-ui/react": "npm:^1.10.0"
+    "@new-project/shared": "workspace:*"
+    "@tailwindcss/vite": "npm:^4.3.5"
+    "@testing-library/dom": "npm:^10.4.2"
+    "@testing-library/jest-dom": "npm:^8.0.0"
+    "@testing-library/react": "npm:^16.3.3"
+    "@types/react": "npm:^19.3.4"
+    "@types/react-dom": "npm:^19.3.0"
+    astro: "npm:^7.5.3"
+    chrome-launcher: "npm:^1.2.3"
+    class-variance-authority: "npm:^0.7.1"
+    cn: "npm:^0.5.2"
+    culori: "npm:^4.0.2"
+    es-module-lexer: "npm:^3.0.6"
+    eslint: "npm:^10.17.0"
+    eslint-plugin-astro: "npm:^3.2.3"
+    eslint-plugin-better-tailwindcss: "npm:^4.12.0"
+    eslint-plugin-react-hooks: "npm:^7.1.1"
+    html-validate: "npm:^11.30.0"
+    jsdom: "npm:^31.3.0"
+    lighthouse: "npm:^13.9.1"
+    lucide-react: "npm:^1.92.0"
+    prettier-plugin-astro: "npm:^1.1.2"
+    react: "npm:^19.3.1"
+    react-day-picker: "npm:^10.0.3"
+    react-dom: "npm:^19.3.1"
+    react-is: "npm:^19.3.1"
+    recharts: "npm:3.8.0"
+    shadcn: "npm:^4.24.1"
+    tailwindcss: "npm:^4.3.5"
+    tw-animate-css: "npm:^1.5.0"
   languageName: unknown
   linkType: soft
 
