@@ -25,9 +25,9 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
   write('_astro/lazy.js', script(90));
   write('_astro/island.js', `import"./shared.js";${script(5)}`);
   write('_astro/client.js', script(5));
-  write('index.html', '<script type="module" src="/_astro/page.js"></script>');
+  write('index.html', '<script type="module" src="/_astro/page.js?v=1"></script>');
   write('blog/plain.html', '<p>No script</p><script type="application/ld+json">{}</script>');
-  write('inline.html', `<script type="module">${script(3)}</script>`);
+  write('inline.html', `<script type="module">import"/_astro/shared.js";${script(3)}</script>`);
   write(
     'island.html',
     '<astro-island component-url="/_astro/island.js" renderer-url="/_astro/client.js" client="load"></astro-island>'
@@ -38,7 +38,7 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
   expect(js['/blog/plain']).toBe(0);
   expect(js['/']).toBeGreaterThanOrEqual(30);
   expect(js['/']).toBeLessThan(40);
-  expect(js['/inline']).toBeGreaterThanOrEqual(3);
+  expect(js['/inline']).toBeGreaterThanOrEqual(23);
   expect(js['/island']).toBeGreaterThanOrEqual(30);
   expect(js['/island']).toBeLessThan(40);
 });
