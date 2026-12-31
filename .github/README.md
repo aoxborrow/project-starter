@@ -17,9 +17,9 @@ node /tmp/project-starter/setup.ts my-site nextjs ./my-site
 
 The arguments are the site's name, the flavor and the folder. The script asks for the ones you leave out, copies the files, puts the name in them and runs `yarn install`. It makes no git repository and touches none.
 
-A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in its `packages/web/indexing.ts`.
-
 The folder may exist already, say as a repository with only docs in it. Nothing in it is overwritten: where it has a file of the same name, the starter's goes beside it (`README.starter.md`, `.gitignore.starter`), and the script lists what to merge. It stops at a folder that has a `package.json` or a `packages` folder.
+
+A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in its `packages/web/indexing.ts`.
 
 ## Work on it
 
