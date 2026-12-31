@@ -19,6 +19,11 @@ const RESTRICTED_IMPORTS = [
   },
 ];
 
+const NO_STYLEBOOK = {
+  group: ['@/app/stylebook', '@/app/stylebook/**'],
+  message: 'Only /stylebook imports from app/stylebook: no build has it.',
+};
+
 export default defineConfig(
   // the shadcn stock copies, kept as the CLI wrote them (scripts/ui-add.ts)
   { ignores: ['components/ui/.upstream/**'] },
@@ -76,10 +81,10 @@ export default defineConfig(
   },
   // the two themes (README.md, UI): a raw gray or white needs a dark: partner or a token
   // (eslint/theme-colors.mjs), and a class under dark: only sets a color
-  // (eslint/dark-colors.mjs)
+  // (eslint/dark-colors.mjs). /stylebook is left out: its boards are shadcn's own
   {
     files: ['**/*.{ts,tsx,astro}'],
-    ignores: ['eslint/**'],
+    ignores: ['app/stylebook/**', 'eslint/**'],
     plugins: { site: sitePlugin },
     rules: {
       'site/theme-colors': 'error',
@@ -113,6 +118,20 @@ export default defineConfig(
     rules: { 'no-restricted-imports': ['error', { patterns: RESTRICTED_IMPORTS }] },
   },
   {
+    // /stylebook is served by the dev server only, so nothing outside it depends on it
+    files: ['**/*.{ts,tsx,astro}'],
+    ignores: ['app/stylebook/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [...RESTRICTED_IMPORTS, NO_STYLEBOOK] }],
+    },
+  },
+  {
+    // The boards shadcn/create shows a theme on, copied from its repository and kept as written
+    // (app/stylebook/patterns/shadcn/board.tsx): an import a card no longer uses stays
+    files: ['app/stylebook/patterns/shadcn/board-*/**/*.tsx'],
+    rules: { '@typescript-eslint/no-unused-vars': 'off' },
+  },
+  {
     // The stock components stand alone: each other, the hooks and lib, and packages
     files: ['components/ui/**/*.{ts,tsx}'],
     ignores: ['components/ui/**/*.test.{ts,tsx}'],
@@ -122,6 +141,7 @@ export default defineConfig(
         {
           patterns: [
             ...RESTRICTED_IMPORTS,
+            NO_STYLEBOOK,
             {
               regex: '^@/(?!components/ui/|hooks/|lib/)',
               message: 'A component in components/ui imports only components/ui, hooks and lib.',

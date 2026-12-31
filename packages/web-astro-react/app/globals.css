@@ -5,6 +5,10 @@
 @source not '../components/ui/.upstream';
 /* the scripts, whose comments quote class names that aren't valid CSS */
 @source not '../scripts';
+/* /stylebook and the components' stories, which only `astro dev` serves: their classes are in
+   app/stylebook/stylebook.css, so one that only they use ships in no build */
+@source not './stylebook';
+@source not '../components/**/*.stories.tsx';
 /* the lint rules and the tests, whose class names no page renders */
 @source not '../eslint';
 @source not '../**/*.test.{ts,tsx}';

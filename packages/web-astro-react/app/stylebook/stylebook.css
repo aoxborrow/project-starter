@@ -1,0 +1,7 @@
+/* /stylebook's CSS, which only `astro dev` serves: the site's, and the classes of the patterns and
+   the stories, which app/globals.css leaves out */
+@import '../globals.css';
+@import '@aoxborrow/stylebook/specimens.css';
+
+@source './patterns';
+@source '../../components/**/*.stories.tsx';

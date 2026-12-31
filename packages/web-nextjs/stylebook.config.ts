@@ -8,7 +8,7 @@ const config: StylebookConfig = {
   colors: { palettes: 'tailwind.colors.js' },
   // the package's own stories can't load on a Next.js route, so each stock component has a copy
   // beside it (`ui:stories <name>`), and the stylebook's check reports one without. `ui:stories`
-  // sets STOCK_STORIES because stylebook 0.2.1 copies nothing while this is off
+  // sets STOCK_STORIES because the stylebook copies nothing while this is off
   stockStories: process.env.STOCK_STORIES === '1',
 };
 

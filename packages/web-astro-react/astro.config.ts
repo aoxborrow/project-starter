@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import react from '@astrojs/react';
+import stylebook from '@aoxborrow/stylebook/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { headersFile } from './headers';
@@ -27,6 +28,8 @@ export default defineConfig({
   ],
   integrations: [
     react(),
+    // the design system, at /stylebook under `astro dev`. A build has none of it
+    stylebook(),
     {
       name: 'headers',
       hooks: {

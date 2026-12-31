@@ -22,6 +22,7 @@ const COPIES: [string, string, string[]][] = [
     'web-astro-react',
     [
       ...THEME,
+      'app/stylebook/patterns',
       'components.json',
       'components/Logo.tsx',
       'components/icons',
@@ -31,6 +32,7 @@ const COPIES: [string, string, string[]][] = [
       'lib/utils.ts',
       'scripts/shadcn-style.ts',
       'scripts/ui-add.ts',
+      'stylebook.test.ts',
       'vitest.setup.ts',
     ],
   ],
