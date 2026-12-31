@@ -1,7 +1,14 @@
 /* /stylebook's CSS, which only `astro dev` serves: the site's, and the classes of the patterns and
    the stories, which src/styles/globals.css leaves out */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 @import '../styles/globals.css';
 @import '@aoxborrow/stylebook/specimens.css';
 
-@source './patterns';
+/* the site's font, which its pages get from <Font> in their layout and /stylebook has no layout */
+:root {
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* a glob, as globals.css has one: Tailwind doesn't take back a folder that is left out by name */
+@source './patterns/**/*.tsx';
 @source '../components/**/*.stories.tsx';

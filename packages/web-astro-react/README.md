@@ -65,7 +65,7 @@ In an `.astro` file, write a list of classes as `class={cn(…)}`. The first rul
 - **Brand color:** the `brand` line in `tailwind.colors.js`. Point it at one of Tailwind's palettes (`twColors.blue`), or write your own as `denim` is written: 50, 950 and only the stops you care about in between. The rest are filled in.
 - **Gray scale:** the `gray` line in the same file, and `baseColor` in `components.json` to match. `gray-*` is always the scale chosen here, not Tailwind's own gray.
 - **Corners:** `--radius` in `src/styles/theme.css`.
-- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`.
+- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`. `/stylebook` loads the font by itself, in `src/stylebook/stylebook.css`, so change it there too.
 - **Favicon:** `public/icon.svg` can't read the theme, so put the new color's hex code in it.
 
 Then look at `/stylebook` in light and dark.
