@@ -3,6 +3,9 @@
 Next.js (App Router), Tailwind and shadcn on Base UI. So far it is a hello-world page that shows whether the backend is up. Read the [UI](#ui) rules below before you change how anything looks.
 
 - `proxy.ts` forwards `/api/*` to the backend with the prefix stripped, so the browser never needs the backend's address. In production it requires `BACKEND_URL`.
+- `indexing.ts` holds `ALLOW_INDEXING`, the one switch for search engines. While it is `false`, the pages' metadata and an `X-Robots-Tag` header on every response say `noindex`, and `yarn lighthouse` skips the one audit that fails for it.
+- `app/robots.ts` makes `robots.txt`. It allows crawling even while the site is hidden, since a crawler it blocked would never see the `noindex`. It names no sitemap: there is none yet.
+- `app/not-found.tsx` is the 404 page.
 - `speed-limits.ts` holds every speed limit, and the root README says what to do at one. `scripts/page-weight.ts` weighs the pages from what `next build` wrote. `scripts/lighthouse.ts` starts the built site and its backend on ports 4100 and 4101, beside `yarn dev`, and leaves its reports in `.lighthouse`.
 - `AGENTS.md` holds notes that `next dev` writes for agents and keeps up to date.
 
