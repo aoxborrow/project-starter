@@ -2,8 +2,8 @@
 @import './theme.css';
 
 /* the scripts and the tests, whose class names no page renders */
-@source not '../scripts';
-@source not '../**/*.test.ts';
+@source not '../../scripts';
+@source not '../../**/*.test.ts';
 
 @layer base {
   * {

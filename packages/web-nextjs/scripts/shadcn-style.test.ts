@@ -7,7 +7,7 @@ import {
   listStock,
   outputPath,
   VERSIONS_FILE,
-} from '@/scripts/shadcn-style';
+} from './shadcn-style';
 
 // every shadcn component in components/ui/ is the style script's output from its stock copy
 // (README.md, UI components): add with `ui:add`, restyle by changing a rule

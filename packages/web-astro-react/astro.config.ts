@@ -3,10 +3,9 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { headersFile } from './headers';
-import { ALLOW_INDEXING } from './indexing';
+import { ALLOW_INDEXING } from './src/indexing';
 
 export default defineConfig({
-  srcDir: './app',
   // plain files, with no adapter: packages/edge serves dist
   output: 'static',
   // /about is about.html, and no address ends in a slash

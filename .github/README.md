@@ -23,7 +23,7 @@ A new site has a denim blue primary color, neutral grays, the Inter font and sli
 
 The folder may exist already, say as a repository with only docs in it. Nothing in it is overwritten: where it has a file of the same name, the starter's goes beside it (`README.starter.md`, `.gitignore.starter`), and the script lists what to merge. It stops at a folder that has a `package.json` or a `packages` folder.
 
-A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in its `packages/web/indexing.ts`.
+A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in `indexing.ts`, in its `packages/web`.
 
 ## Work on it
 

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 
 // a placeholder for the site's mark: a rounded square with a circle cut out of it, so the circle
-// shows whatever is behind it. It takes the text color. app/icon.svg is the same drawing in the
+// shows whatever is behind it. It takes the text color. public/icon.svg is the same drawing in the
 // brand's color
 export function LogoMark(props: ComponentProps<'svg'>) {
   return (

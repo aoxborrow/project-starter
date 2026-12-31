@@ -14,8 +14,8 @@ const THEME = [
   'tailwind.utils.js',
 ];
 
-// Two packages, and the files and folders that are the same in both
-const COPIES: [string, string, string[]][] = [
+// The files and folders that two packages have as copies, by their path in the first
+const COPIES: [from: string, to: string, files: string[]][] = [
   ['web-nextjs', 'web-astro', THEME],
   [
     'web-nextjs',
@@ -27,8 +27,9 @@ const COPIES: [string, string, string[]][] = [
       'components/icons',
       'components/ui',
       'eslint',
-      'hooks',
+      'hooks/use-mobile.ts',
       'lib/utils.ts',
+      'scripts/shadcn-style.test.ts',
       'scripts/shadcn-style.ts',
       'scripts/ui-add.ts',
       'vitest.setup.ts',
@@ -38,7 +39,6 @@ const COPIES: [string, string, string[]][] = [
     'web-astro',
     'web-astro-react',
     [
-      'app/layouts',
       'headers.test.ts',
       'headers.ts',
       'prettier.config.mjs',
@@ -47,9 +47,19 @@ const COPIES: [string, string, string[]][] = [
       'scripts/check-pages.ts',
       'scripts/lighthouse.ts',
       'scripts/page-weight.ts',
+      'src/layouts',
     ],
   ],
 ];
+
+// Where a path of web-nextjs is in an Astro flavor, in the name of a copy and in its text. An
+// import (@/components) stays: the alias points at src there
+const inAstro = (text: string) =>
+  text
+    .replaceAll('app/theme.css', 'src/styles/theme.css')
+    .replaceAll('app/icon.svg', 'public/icon.svg')
+    .replace(/^indexing/, 'src/indexing')
+    .replace(/(?<![\w@/.])(components|hooks|lib)(\\?\/)/g, 'src$2$1$2');
 
 // The files at a path, but for the stories, which only the stylebook of web-nextjs reads
 function list(web: string, file: string): string[] {
@@ -65,14 +75,21 @@ function read(web: string, file: string) {
   const full = path.join(packages, web, file);
   if (!fs.existsSync(full)) return undefined;
   const text = fs.readFileSync(full, 'utf8').replaceAll(`@new-project/${web}`, '');
-  // A theme starts with what the flavor imports, and is the same from its palettes down
-  return file === 'app/theme.css' ? text.slice(text.indexOf('/* the palettes')) : text;
+  // A theme starts with its imports, which differ, and is the same from its dark variant down
+  return file.endsWith('theme.css') ? text.slice(text.indexOf('/* dark:')) : text;
 }
 
-const different = COPIES.flatMap(([a, b, files]) =>
-  [...new Set(files.flatMap(file => [...list(a, file), ...list(b, file)]))]
-    .filter(file => read(a, file) !== read(b, file))
-    .map(file => `${file} is not the same in packages/${a} and packages/${b}`)
-);
+const different = COPIES.flatMap(([from, to, files]) => {
+  const moved = from === 'web-nextjs' ? inAstro : (text: string) => text;
+  const originals = new Map(
+    files.flatMap(file => list(from, file)).map(file => [moved(file), read(from, file)])
+  );
+  const copies = files.flatMap(file => list(to, moved(file)));
+  // A longer path can move a line break
+  const flat = (text?: string) => text?.replace(/\s+/g, '');
+  return [...new Set([...originals.keys(), ...copies])]
+    .filter(file => flat(moved(originals.get(file) ?? '')) !== flat(read(to, file)))
+    .map(file => `packages/${to}/${file} is not the same as its original in packages/${from}`);
+});
 for (const line of different) console.error(line);
 process.exit(different.length > 0 ? 1 : 0);

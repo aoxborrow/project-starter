@@ -27,7 +27,7 @@ export function expandPalette(palette) {
 
 // a Tailwind plugin that writes every color of the config as a variable on :root
 // (--color-brand-600), which Tailwind doesn't do for the colors of a JS config. The theme's
-// tokens in app/theme.css name them
+// tokens in src/styles/theme.css name them
 export function colorVariablesPlugin(colors) {
   return ({ addBase }) => {
     const variables = {};

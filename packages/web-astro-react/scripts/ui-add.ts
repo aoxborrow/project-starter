@@ -1,6 +1,6 @@
 // adds shadcn components in the site style (README.md, UI components): runs
-// the shadcn CLI's `add`, keeps what it wrote to components/ui/ as the stock copy in
-// components/ui/.upstream/, then rebuilds the component from it with scripts/shadcn-style.ts
+// the shadcn CLI's `add`, keeps what it wrote to src/components/ui/ as the stock copy in
+// src/components/ui/.upstream/, then rebuilds the component from it with scripts/shadcn-style.ts
 //
 //   yarn workspace @new-project/web-astro-react ui:add card            add a component
 //   yarn workspace @new-project/web-astro-react ui:add card --overwrite refresh its stock copy from upstream
@@ -10,7 +10,7 @@
 //
 // The CLI is run with `yarn dlx` at the version pinned here rather than installed, so it adds
 // nothing to the lockfile and can't become a runtime dependency. Anything the CLI writes outside
-// components/ui/ is reported: CSS is put back (variables go into app/theme.css by hand), and
+// src/components/ui/ is reported: CSS is put back (variables go into src/styles/theme.css by hand), and
 // other files are left for review
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -33,7 +33,7 @@ const PACKAGE_JSON = path.join(WEB_DIR, 'package.json');
 // dependencies the CLI mustn't install, because the site has its own in their place
 const SKIPPED_DEPENDENCIES: string[] = [];
 // where the CLI writes: the components, and the hooks and lib files they come with
-const CLI_WRITES = /^(components\/ui\/[^/]+\.tsx|hooks\/.+|lib\/.+)$/;
+const CLI_WRITES = /^(src\/components\/ui\/[^/]+\.tsx|src\/hooks\/.+|src\/lib\/.+)$/;
 const SKIPPED_DIRS = new Set(['node_modules', '.next', 'generated', 'public', '.git']);
 
 type Snapshot = Map<string, { hash: string; content: Buffer }>;
@@ -155,7 +155,7 @@ async function main() {
   // whether or not the CLI or the install failed, put back the files it must not change: the
   // site's hand-written components and any CSS
   // a file that was here and the CLI overwrote is put back: a component another one depends on,
-  // a hook, lib/utils. The exception is a component named with --overwrite, which is how one is
+  // a hook, src/lib/utils. The exception is a component named with --overwrite, which is how one is
   // refreshed; a site component can't be named, so it is always put back, and never taken for a
   // stock one below. Only where the CLI writes, so an edit made elsewhere meanwhile is left alone
   const afterCli = snapshot();
@@ -164,7 +164,8 @@ async function main() {
     const now = afterCli.get(file);
     if (!now || now.hash === was.hash) continue;
     if (!CLI_WRITES.test(file) || /\.(stories|test)\.tsx?$/.test(file)) continue;
-    const named = file.startsWith('components/ui/') && names.includes(path.basename(file, '.tsx'));
+    const named =
+      file.startsWith('src/components/ui/') && names.includes(path.basename(file, '.tsx'));
     if (overwrite && named) continue;
     fs.writeFileSync(path.join(WEB_DIR, file), was.content);
     kept.push(file);
@@ -184,7 +185,7 @@ async function main() {
     if (inUi) {
       stock.push(name);
     } else if (file.endsWith('.css')) {
-      // CSS goes into app/theme.css by hand
+      // CSS goes into src/styles/theme.css by hand
       const previous = before.get(file)?.content.toString('utf8') ?? '';
       const lines = addedLines(previous, after.get(file)!.content.toString('utf8'));
       if (before.has(file)) fs.writeFileSync(full, before.get(file)!.content);
@@ -198,7 +199,7 @@ async function main() {
   if (failure) {
     if (stock.length || others.length) {
       console.warn('the CLI failed after writing these; review or discard them:');
-      for (const file of [...stock.map(n => `components/ui/${n}.tsx`), ...others]) {
+      for (const file of [...stock.map(n => `src/components/ui/${n}.tsx`), ...others]) {
         console.warn(`  ${file}`);
       }
     }

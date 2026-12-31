@@ -1,10 +1,7 @@
-/* the theme: the palettes, shadcn's variants and animations, and the tokens. app/globals.css loads
-   it */
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+/* the theme: the palettes and the tokens. src/styles/globals.css loads it */
 
 /* the palettes (tailwind.colors.js), as utilities and as --color-<name>-<stop> variables */
-@config '../tailwind.config.js';
+@config '../../tailwind.config.js';
 
 /* dark: applies under .dark, on <html> or on any element */
 @custom-variant dark (&:where(.dark, .dark *));

@@ -4,10 +4,10 @@
 /* the shadcn stock copies, which nothing imports: the components beside them are used */
 @source not '../components/ui/.upstream';
 /* the scripts, whose comments quote class names that aren't valid CSS */
-@source not '../scripts';
+@source not '../../scripts';
 /* the lint rules and the tests, whose class names no page renders */
-@source not '../eslint';
-@source not '../**/*.test.{ts,tsx}';
+@source not '../../eslint';
+@source not '../../**/*.test.{ts,tsx}';
 
 @layer base {
   * {

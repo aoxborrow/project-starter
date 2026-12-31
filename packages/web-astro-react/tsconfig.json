@@ -6,7 +6,7 @@
     "jsx": "react-jsx",
     "allowJs": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
