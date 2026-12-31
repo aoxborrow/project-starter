@@ -30,7 +30,10 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
     'blog/relative.html',
     '<script src="../_astro/shared.js"></script><script src="https://example.com/x.js"></script>'
   );
-  write('blog/plain.html', '<p>No script</p><script type="application/ld+json">{}</script>');
+  write(
+    'blog/plain.html',
+    '<p>No script</p><script type="application/ld+json">{}</script><!-- <script src="/gone.js"></script> -->'
+  );
   write(
     'inline.html',
     `<script type="module">import"/_astro/shared.js";// import "./gone.js"\nconst text = 'import "./gone.js"';${script(3)}</script>`
