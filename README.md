@@ -57,7 +57,7 @@ The limits are there to start a conversation, not to be fought. When you hit one
 ## Dependencies
 
 - Lint, format, type and test tools shared by every package live in the root `package.json`. Everything else lives in the package that uses it, a framework's eslint plugins included.
-- Two TypeScript versions are installed. `yarn typecheck` uses version 7, under the alias `typescript-native`. `typescript` stays on 6 because `typescript-eslint` doesn't support 7 yet.
+- Two TypeScript versions are installed. `yarn typecheck` uses version 7, under the alias `typescript-native`, but for a package whose framework has a checker of its own. `typescript` stays on 6 for the tools that don't support 7 yet, such as `typescript-eslint`.
 
 ## Conventions
 
