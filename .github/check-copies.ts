@@ -22,7 +22,9 @@ const COPIES: [from: string, to: string, files: string[]][] = [
     'web-astro-react',
     [
       ...THEME,
+      'app/stylebook/patterns',
       'components.json',
+      'components/Logo.stories.tsx',
       'components/Logo.tsx',
       'components/icons',
       'components/ui',
@@ -32,6 +34,7 @@ const COPIES: [from: string, to: string, files: string[]][] = [
       'scripts/shadcn-style.test.ts',
       'scripts/shadcn-style.ts',
       'scripts/ui-add.ts',
+      'stylebook.test.ts',
       'vitest.setup.ts',
     ],
   ],
@@ -57,11 +60,13 @@ const COPIES: [from: string, to: string, files: string[]][] = [
 const inAstro = (text: string) =>
   text
     .replaceAll('app/theme.css', 'src/styles/theme.css')
+    .replaceAll('@/app/stylebook', '@/stylebook')
+    .replaceAll('app/stylebook', 'src/stylebook')
     .replaceAll('app/icon.svg', 'public/icon.svg')
     .replace(/^indexing/, 'src/indexing')
     .replace(/(?<![\w@/.])(components|hooks|lib)(\\?\/)/g, 'src$2$1$2');
 
-// The files at a path, but for the stories, which only the stylebook of web-nextjs reads
+// The files at a path, but for the stock stories, which only web-nextjs has as files
 function list(web: string, file: string): string[] {
   const full = path.join(packages, web, file);
   if (!fs.statSync(full, { throwIfNoEntry: false })?.isDirectory()) return [file];

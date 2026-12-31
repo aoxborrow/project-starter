@@ -14,6 +14,7 @@ import {
 // a router's link, for the stories that show a component rendered as one: here a plain <a>
 const Link = (props: ComponentProps<'a'>) => <a {...props} />;
 
+/** The trail of links from the top of the site to the current page. */
 const meta = {
   title: 'Navigation/Breadcrumb',
   component: Breadcrumb,

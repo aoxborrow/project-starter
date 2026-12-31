@@ -35,9 +35,9 @@ The components and the theme are stock shadcn, at this site's colors. What diffe
 - `ui-50` to `ui-950`: the gray scale in a form that follows the theme. `gray-*` stays fixed, for what is dark in both.
 - `primary-*` shifts one stop lighter in dark mode. `brand-*` and `denim-*` don't.
 
-There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light.
+There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light; `/stylebook` has one.
 
-Two lint rules of the site's own keep the themes in step (`eslint/`):
+Two lint rules of the site's own keep the themes in step (`eslint/`). `/stylebook` is exempt from both.
 
 - `site/theme-colors`: a raw `gray-*` or `*-white` color class fails, since it stays the same in dark. Use a token or a `ui-*` step, give it a `dark:` color for the same utility, or add `dark:same` when it is meant to stay as it is. `text-white` passes.
 - `site/dark-colors`: a class under `dark:` may only set a color. The two themes differ in shades and never in structure, so `dark:border-2`, `dark:hidden` and `dark:opacity-50` fail.
@@ -49,13 +49,23 @@ In an `.astro` file, write a list of classes as `class={cn(…)}`. The first rul
 - Never edit `src/components/ui` by hand. Each file is built from its stock copy in `src/components/ui/.upstream` by the rules in `scripts/shadcn-style.ts`. The rules are four fixes to bugs the stock components come with, and one that imports `cn` from `src/lib/utils`. There are no look rules: a component looks as shadcn drew it. If one ever has to change, add a rule and run `ui:style`. Add or refresh a component with `ui:add`. A test fails a hand edit.
 - Components that work together (a dialog and its trigger, tabs) go in one `.tsx` file, with one `client:` directive where a page uses it. Each directive starts a React of its own, and they share no context.
 - The site's own components go in `src/components/`, outside `ui`.
-- Icons are Lucide's. One of the site's own is a component in `src/components/icons`, one file each. The logo is `src/components/Logo.tsx`, with its mark in `src/components/icons/LogoMark.tsx`.
+- Icons are Lucide's. One of the site's own is a component in `src/components/icons`, one file each, and shows up on the stylebook's icons page by itself. It passes its props to its `<svg>`, since that page sizes it with a `style`. The logo is `src/components/Logo.tsx`, with its mark in `src/components/icons/LogoMark.tsx`.
 - An element that only looks like a button or a badge takes the component's classes through `cn()`: `cn(buttonVariants({ variant: 'outline' }), 'w-full')`. Lint refuses the bare call.
+
+**Stylebook.** http://localhost:4000/stylebook shows the theme on real components: two boards of shadcn cards (Patterns), every component's stories, the type, the icons the code uses, the palettes and tokens, and the theme's radii, shadows and spacing. Its panel switches between light and dark.
+
+- It is [`@aoxborrow/stylebook`](https://github.com/aoxborrow/stylebook), added in `astro.config.ts`. `stylebook.config.ts` says what it shows. The package's README documents both.
+- Only `astro dev` serves it, and a build has none of it. Its classes are in `src/stylebook/stylebook.css`. Nothing outside `src/stylebook` imports from it.
+- A pattern is a file named `<Name>.pattern.tsx` under `src/stylebook/patterns`, whose default export is the component. It shows up by itself.
+- A component's stories go beside it as `<Component>.stories.tsx`, in Storybook's format, and show up under Components, in the category its title names (`Content/Logo`). `src/components/Logo.stories.tsx` is the one to copy. Storybook isn't installed: a stories file takes its `Meta` and `StoryObj` types from `@aoxborrow/stylebook/csf`.
+- The stock components' stories come from the package, so there are none in `src/components/ui`. `stylebook.test.ts` fails a stock component without stories, and a component with stories that the site doesn't use.
 
 ### Change the look
 
 - **Brand color:** the `brand` line in `tailwind.colors.js`. Point it at one of Tailwind's palettes (`twColors.blue`), or write your own as `denim` is written: 50, 950 and only the stops you care about in between. The rest are filled in.
 - **Gray scale:** the `gray` line in the same file, and `baseColor` in `components.json` to match. `gray-*` is always the scale chosen here, not Tailwind's own gray.
 - **Corners:** `--radius` in `src/styles/theme.css`.
-- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`.
+- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`. `/stylebook` loads the font by itself, in `src/stylebook/stylebook.css`, so change it there too.
 - **Favicon:** `public/icon.svg` can't read the theme, so put the new color's hex code in it.
+
+Then look at `/stylebook` in light and dark.
