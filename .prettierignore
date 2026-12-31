@@ -2,6 +2,7 @@
 .yarn
 .next
 .astro
+.wrangler
 .lighthouse
 next-env.d.ts
 packages/*/dist

@@ -1,0 +1,20 @@
+{
+  "name": "@new-project/edge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mkdir -p .wrangler/no-pages && wrangler dev --port 4001 --assets .wrangler/no-pages",
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "lint": "yarn run -T eslint --max-warnings 0 .",
+    "test": "yarn run -T vitest run",
+    "typecheck": "node ../../node_modules/typescript-native/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "@new-project/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

@@ -10,9 +10,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently --kill-others --names backend,web -c cyan,green \"yarn dev:backend\" \"yarn dev:web\"",
+    "dev": "concurrently --kill-others --names backend,web -c cyan,green \"yarn dev:backend\" \"yarn dev:web-nextjs\"",
     "dev:backend": "yarn workspace @new-project/backend dev",
-    "dev:web": "yarn workspace @new-project/web-nextjs dev",
+    "dev:web-nextjs": "yarn workspace @new-project/web-nextjs dev",
+    "dev:astro": "concurrently --kill-others --names edge,web -c cyan,green \"yarn dev:edge\" \"yarn dev:web-astro\"",
+    "dev:edge": "yarn workspace @new-project/edge dev",
+    "dev:web-astro": "yarn workspace @new-project/web-astro dev",
     "build": "yarn workspaces foreach -Apt --include '@new-project/*' run build",
     "lint": "yarn lint:boundaries && yarn typecheck && yarn workspaces foreach -Ap --include '@new-project/*' run lint && yarn format",
     "lint:fix": "yarn workspaces foreach -Ap --include '@new-project/*' run lint --fix && yarn format:fix",
@@ -21,7 +24,8 @@
     "format:fix": "prettier --write --list-different .",
     "test": "vitest run",
     "typecheck": "yarn workspaces foreach -Ap --include '@new-project/*' run typecheck",
-    "lighthouse": "yarn build && yarn workspaces foreach -Ai --include '@new-project/web*' run lighthouse"
+    "lighthouse": "yarn build && yarn workspaces foreach -Ai --include '@new-project/web*' run lighthouse",
+    "deploy": "yarn build && yarn workspace @new-project/edge run deploy"
   },
   "packageManager": "yarn@4.19.0",
   "devDependencies": {

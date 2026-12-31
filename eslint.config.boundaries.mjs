@@ -5,7 +5,8 @@
 // The dependency graph:
 //   shared  -> (nothing internal)   browser and server safe, no framework
 //   backend -> shared               no framework of the site's
-//   web     -> shared               reaches the backend only over HTTP
+//   edge    -> shared               the same, on Cloudflare: a site has a backend or an edge
+//   web     -> shared               reaches either only over HTTP
 //
 // The source may carry inline `eslint-disable` comments for rules that only the per-package configs
 // know, so the script passes --no-inline-config, which ignores those comments.
@@ -29,6 +30,10 @@ const NO_BACKEND = {
   ],
   message: 'Do not import @new-project/backend here. The site reaches the backend only over HTTP.',
 };
+const NO_EDGE = {
+  group: ['@new-project/edge', '@new-project/edge/*', '**/packages/edge/**', '**/../edge/**'],
+  message: 'Do not import @new-project/edge here. The site reaches the edge only over HTTP.',
+};
 const NO_WEB = {
   group: [
     '@new-project/web',
@@ -42,7 +47,8 @@ const NO_WEB = {
 };
 const NO_FRONTEND_FRAMEWORK = {
   group: ['next', '@next/*', 'react', 'react-dom', 'astro', 'astro:*', '@astrojs/*'],
-  message: 'The backend and shared stay framework-agnostic: no Next.js, React or Astro imports.',
+  message:
+    'The backend, the edge and shared stay framework-agnostic: no Next.js, React or Astro imports.',
 };
 const NO_HONO = {
   group: ['hono', 'hono/*', '@hono/*'],
@@ -65,7 +71,7 @@ export default defineConfig(
     ...common,
     rules: {
       'no-restricted-imports': restrict(
-        [NO_BACKEND, NO_WEB, NO_FRONTEND_FRAMEWORK, NO_HONO, NODE_PREFIX],
+        [NO_BACKEND, NO_EDGE, NO_WEB, NO_FRONTEND_FRAMEWORK, NO_HONO, NODE_PREFIX],
         NODE_BUILTINS
       ),
     },
@@ -73,11 +79,16 @@ export default defineConfig(
   {
     files: ['packages/backend/**/*.ts'],
     ...common,
-    rules: { 'no-restricted-imports': restrict([NO_WEB, NO_FRONTEND_FRAMEWORK]) },
+    rules: { 'no-restricted-imports': restrict([NO_EDGE, NO_WEB, NO_FRONTEND_FRAMEWORK]) },
+  },
+  {
+    files: ['packages/edge/**/*.ts'],
+    ...common,
+    rules: { 'no-restricted-imports': restrict([NO_BACKEND, NO_WEB, NO_FRONTEND_FRAMEWORK]) },
   },
   {
     files: ['packages/{web,web-*}/**/*.{ts,tsx}'],
     ...common,
-    rules: { 'no-restricted-imports': restrict([NO_BACKEND, NO_HONO]) },
+    rules: { 'no-restricted-imports': restrict([NO_BACKEND, NO_EDGE, NO_HONO]) },
   }
 );

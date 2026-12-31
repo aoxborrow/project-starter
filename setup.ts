@@ -14,17 +14,18 @@ import { createInterface } from 'node:readline/promises';
 // The packages each flavor is made of. Its web-<flavor> becomes web
 const FLAVORS: Record<string, string[]> = {
   nextjs: ['web-nextjs', 'backend', 'shared'],
+  astro: ['web-astro', 'edge', 'shared'],
 };
 
 // What stays behind, as paths from the starter's root: what is about the starter itself, and what
 // git ignores
 const LEAVE_OUT = [
-  /^(LICENSE|setup\.ts|\.github\/README\.md|\.github\/workflows\/starter\.yml)$/,
+  /^(LICENSE|setup\.ts|\.github\/README\.md|\.github\/check-copies\.ts|\.github\/workflows\/starter\.yml)$/,
   /^\.yarn\/(?!releases|patches|plugins)/,
   /^\.claude\/(?!launch\.json$)/,
   /^packages\/[^/]+\/(build|dist|out)$/,
-  /(^|\/)(\.git|node_modules|\.next|\.astro|\.vercel|\.lighthouse|coverage|\.idea|\.vscode|\.DS_Store)$/,
-  /(^|\/)\.env(?!\.example$)[^/]*$/,
+  /(^|\/)(\.git|node_modules|\.next|\.astro|\.wrangler|\.vercel|\.lighthouse|coverage|\.idea|\.vscode|\.DS_Store)$/,
+  /(^|\/)\.(env|dev\.vars)(?!\.example$)[^/]*$/,
   /(\.pem|\.tsbuildinfo|\.log|\/next-env\.d\.ts)$/,
 ];
 
@@ -88,6 +89,22 @@ function listFiles(flavor: string, target: string, folder = ''): string[] {
   });
 }
 
+// The root's scripts without the ones that name a package left behind. Of the rest, dev:<flavor> is
+// the flavor's dev
+function pickScripts(packageJson: string, flavor: string) {
+  const root = JSON.parse(packageJson) as { scripts: Record<string, string> };
+  const leftBehind = Object.values(FLAVORS)
+    .flat()
+    .filter(name => !FLAVORS[flavor]?.includes(name));
+  const naming = new RegExp(`\\b(${leftBehind.join('|')})(?![\\w-])`);
+  root.scripts = Object.fromEntries(
+    Object.entries(root.scripts)
+      .filter(([, command]) => !naming.test(command))
+      .map(([script, command]) => [script.replace(`:${flavor}`, ''), command])
+  );
+  return `${JSON.stringify(root, null, 2)}\n`;
+}
+
 const { name, flavor, target } = await readArguments();
 checkTarget(target);
 
@@ -127,10 +144,13 @@ for (const { from, to } of copies) {
     continue;
   }
   const text = fs.readFileSync(from, 'utf8');
-  if (rename(text) === text) {
+  const ours = rename(
+    from === path.join(starter, 'package.json') ? pickScripts(text, flavor) : text
+  );
+  if (ours === text) {
     fs.copyFileSync(from, to, fs.constants.COPYFILE_EXCL);
   } else {
-    fs.writeFileSync(to, rename(text), { flag: 'wx', mode });
+    fs.writeFileSync(to, ours, { flag: 'wx', mode });
     renamed.push(to);
   }
 }

@@ -38,6 +38,10 @@ yarn-error.log*
 # Astro's generated types
 .astro
 
+# Wrangler's local state, and a Worker's local secrets
+.wrangler
+.dev.vars*
+
 # TypeScript
 *.tsbuildinfo
 **/next-env.d.ts

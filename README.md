@@ -9,10 +9,10 @@ The new-project monorepo. `AGENTS.md` and `CLAUDE.md` are symlinks to this file.
 Yarn 4 workspaces under `packages/*`, scope `@new-project/*`:
 
 - **`packages/web`**: the site. Read [its README](packages/web/README.md) before you change it: the rules for the UI, the theme and the components are there.
-- **`packages/backend`**: the Hono API, described in [its README](packages/backend/README.md).
+- **`packages/backend`** or **`packages/edge`**: the API, described in its README. A site has one of the two: a Hono server, or a Cloudflare Worker that serves the built pages as well.
 - **`packages/shared`**: the Zod schemas and types both sides use. It must stay browser-safe and framework-free.
 
-`web` and `backend` may import `shared`. `web` reaches `backend` only over HTTP, and `shared` imports neither. `yarn lint:boundaries` enforces this (`eslint.config.boundaries.mjs`).
+`web` and the API may import `shared`. `web` reaches the API only over HTTP, and `shared` imports neither. `yarn lint:boundaries` enforces this (`eslint.config.boundaries.mjs`).
 
 `docs/` is for the project's own docs and research.
 
@@ -25,14 +25,14 @@ yarn install
 yarn dev
 ```
 
-The site runs on http://localhost:4000 and the backend on http://localhost:4001. Local dev needs no env files; each package's `.env.example` lists what can be set.
+The site runs on http://localhost:4000 and the API on http://localhost:4001. Local dev needs no env files. A package with settings lists them in its `.env.example`.
 
 ## Commands
 
 Run from the repo root. Use `yarn workspace @new-project/<package> <script>` to target one package.
 
-- `yarn dev`: site and backend together (`yarn dev:web` or `yarn dev:backend` for one). When either command exits, both stop. A backend that crashes doesn't exit: it waits for a change to its files and starts again
-- `yarn build`: build the site and check the weight of its pages
+- `yarn dev`: site and API together (`yarn dev:web` for the site alone, `yarn dev:backend` or `yarn dev:edge` for the API). When either command exits, both stop. An API that crashes doesn't exit: it waits for a change to its files and starts again
+- `yarn build`: build the site and check its pages
 - `yarn lint`: boundaries, types, eslint and prettier
 - `yarn lint:fix`: fix what eslint and prettier can
 - `yarn test`: all unit tests. `yarn test <file>` runs one file
@@ -57,11 +57,11 @@ The limits are there to start a conversation, not to be fought. When you hit one
 ## Dependencies
 
 - Lint, format, type and test tools shared by every package live in the root `package.json`. Everything else lives in the package that uses it, a framework's eslint plugins included.
-- Two TypeScript versions are installed. `yarn typecheck` uses version 7, under the alias `typescript-native`. `typescript` stays on 6 because `typescript-eslint` doesn't support 7 yet.
+- Two TypeScript versions are installed. `yarn typecheck` uses version 7, under the alias `typescript-native`, but for a package whose framework has a checker of its own. `typescript` stays on 6 for the tools that don't support 7 yet, such as `typescript-eslint`.
 
 ## Conventions
 
-- Import with the `@/` alias, never `../`. It points at the package root in `web` and at `src` in `backend`
+- Import with the `@/` alias, never `../`. It points at the package root in `web` and at `src` in `backend` and `edge`
 - Put any shape that crosses the HTTP boundary in `shared` as a Zod schema
 - Name tests `*.test.ts` or `*.test.tsx`
 - Prettier leaves Markdown and `docs/` alone

@@ -1,0 +1,38 @@
+---
+// shows whether the API is up. Its script is the only JavaScript on the site: a page without this
+// component has none
+---
+
+<p
+  id="api-status"
+  role="status"
+  class="group flex items-center gap-2 text-sm text-muted-foreground"
+>
+  <span
+    aria-hidden="true"
+    class="size-2 rounded-full bg-muted-foreground group-data-[state=offline]:bg-destructive group-data-[state=online]:bg-emerald-500"
+  ></span>
+  <span>Checking API…</span>
+</p>
+
+<script>
+  // the type only: the schema itself would bring Zod to the browser
+  import type { HealthResponse } from '@new-project/shared';
+
+  async function isUp() {
+    try {
+      const res = await fetch('/api/health');
+      return res.ok && ((await res.json()) as HealthResponse).ok;
+    } catch {
+      return false;
+    }
+  }
+
+  const status = document.querySelector<HTMLElement>('#api-status');
+  const label = status?.lastElementChild;
+  if (status && label) {
+    const state = (await isUp()) ? 'online' : 'offline';
+    status.dataset.state = state;
+    label.textContent = `API ${state}`;
+  }
+</script>

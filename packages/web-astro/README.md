@@ -1,0 +1,43 @@
+# The site
+
+Astro, built to plain files, with Tailwind. It has no React, and a page has no JavaScript unless something on it has a `<script>`. So far it is a hello-world page that shows whether the API is up.
+
+- `app/pages` holds the pages: `app/pages/about.astro` is `/about`. Each one puts its content in `app/layouts/Base.astro`, which has the `<head>`. The folder is `app` and not Astro's usual `src` (`srcDir` in `astro.config.ts`).
+- `/api/*` is the Worker's, in `packages/edge`, which also serves the built pages. In dev, `astro.config.ts` forwards it to port 4001.
+- `indexing.ts` holds `ALLOW_INDEXING`, the one switch for search engines. While it is `false`, a meta tag on every page and an `X-Robots-Tag` header on every page and file say `noindex`, and `yarn lighthouse` skips the one audit that fails for it.
+- `headers.ts` holds the headers of the pages and files. The build writes them to `dist/_headers`, which Cloudflare reads.
+- `public/robots.txt` allows crawling even while the site is hidden, since a crawler it blocked would never see the `noindex`. It names no sitemap: there is none yet.
+- `speed-limits.ts` holds every speed limit, and the root README says what to do at one. `scripts/page-weight.ts` weighs the built pages. `scripts/lighthouse.ts` serves them with `packages/edge` on port 4100, beside `yarn dev`, and leaves its reports in `.lighthouse`.
+- `scripts/check-pages.ts` fails the build on a link that leads nowhere on the site, and on invalid HTML.
+
+There is no 404 page: the Worker answers an unknown address with a line of text. To have one, add `app/pages/404.astro` and set `"not_found_handling": "404-page"` under `assets` in `packages/edge/wrangler.jsonc`.
+
+## Commands
+
+Run from the repo root.
+
+- `yarn workspace @new-project/web-astro dev`: the site without the API
+- `yarn workspace @new-project/web-astro page-weight`: weigh the pages of the last build again
+- `yarn workspace @new-project/web-astro check-pages`: check the links and the HTML of the last build again
+
+## UI
+
+**Scripts.** A `<script>` in a component is bundled for the browser. Import only types from `shared` in one: a schema brings Zod with it.
+
+**Colors.** The palettes are in `tailwind.colors.js`: Tailwind's own, plus `denim`, a muted blue. `brand` is another name for `denim`, `primary` is another name for `brand`, and `gray` is Tailwind's neutral. Every palette has all nineteen stops, 50 to 950 by fifties.
+
+**Tokens.** A component takes its colors from the tokens in `app/theme.css`, never a hex code:
+
+- shadcn's set: `background`, `foreground`, `card`, `popover`, `muted`, `primary`, `secondary`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-1` to `chart-5` and `sidebar-*`.
+- `ui-50` to `ui-950`: the gray scale in a form that follows the theme. `gray-*` stays fixed, for what is dark in both.
+- `primary-*` shifts one stop lighter in dark mode. `brand-*` and `denim-*` don't.
+
+There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light.
+
+### Change the look
+
+- **Brand color:** the `brand` line in `tailwind.colors.js`. Point it at one of Tailwind's palettes (`twColors.blue`), or write your own as `denim` is written: 50, 950 and only the stops you care about in between. The rest are filled in.
+- **Gray scale:** the `gray` line in the same file.
+- **Corners:** `--radius` in `app/theme.css`.
+- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`.
+- **Favicon:** `public/icon.svg` can't read the theme, so put the new color's hex code in it.
