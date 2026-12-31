@@ -1,0 +1,31 @@
+{
+  "name": "@new-project/web-astro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 ASTRO_DEV_BACKGROUND=0 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && yarn page-weight && yarn check-pages",
+    "page-weight": "yarn run -T tsx scripts/page-weight.ts",
+    "check-pages": "yarn run -T tsx scripts/check-pages.ts",
+    "lighthouse": "yarn run -T tsx scripts/lighthouse.ts",
+    "lint": "yarn run -T eslint --max-warnings 0 .",
+    "test": "yarn run -T vitest run",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "dependencies": {
+    "@new-project/shared": "workspace:*",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "chrome-launcher": "^1.2.3",
+    "culori": "^4.0.2",
+    "eslint-plugin-astro": "^3.2.3",
+    "html-validate": "^11.30.0",
+    "lighthouse": "^13.9.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

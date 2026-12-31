@@ -1,0 +1,4 @@
+# Crawling is allowed even while the site is hidden, and has to be: a crawler turned away here never
+# sees the noindex, and can still list an address it found elsewhere
+User-agent: *
+Allow: /

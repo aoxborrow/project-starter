@@ -1,0 +1,23 @@
+// The site's Worker on Cloudflare: the built pages as static assets, and src/index.ts for /api/*.
+// README.md says how it is deployed.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "new-project",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "../web/dist",
+    // /about, never /about/: a trailing slash redirects to the bare path
+    "html_handling": "drop-trailing-slash",
+    // Pages and files are served without running the Worker, which costs nothing
+    "run_worker_first": ["/api/*"],
+  },
+  // The only address until the site has a domain
+  "workers_dev": true,
+  // No public address of its own for every version ever uploaded
+  "preview_urls": false,
+  // No log of every request, which would hold the visitor's address and the whole URL
+  "observability": { "enabled": false },
+  // No usage reports from wrangler to Cloudflare
+  "send_metrics": false,
+}
