@@ -2324,6 +2324,7 @@ __metadata:
     class-variance-authority: "npm:^0.7.1"
     cn: "npm:^0.5.2"
     culori: "npm:^4.0.2"
+    es-module-lexer: "npm:^3.0.6"
     eslint: "npm:^10.17.0"
     eslint-plugin-astro: "npm:^3.2.3"
     eslint-plugin-better-tailwindcss: "npm:^4.12.0"

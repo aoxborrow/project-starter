@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { init, parse } from 'es-module-lexer';
 import { PAGE_WEIGHT, PAGE_WEIGHT_EXCEPTIONS } from '@/speed-limits';
 
 interface PageWeight {
@@ -21,9 +22,6 @@ const FILE = /\s(?:src|href|component-url|renderer-url|before-hydration-url)="([
 // A script written into the page, but for one that only holds data
 const INLINE_SCRIPT =
   /<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g;
-// What a script imports up front. import('./map.js') loads later, so it doesn't count
-const IMPORT =
-  /(?:^|[;\s}])(?:import|export)\s*(?:[^"'()]*?\bfrom\s*)?["'](\.{0,2}\/(?!\/)[^"'?#]+)[^"']*["']/g;
 
 // The built pages: the address of each, and its HTML
 export function readPages(dist: string): { route: string; html: string }[] {
@@ -36,32 +34,33 @@ export function readPages(dist: string): { route: string; html: string }[] {
     .sort((a, b) => a.route.localeCompare(b.route));
 }
 
+await init();
+
 export function measure(dist: string): PageWeight[] {
   const kb = (content: string) => gzipSync(content, { level: 9 }).length / 1024;
 
-  function addWithImports(file: string, scripts: Map<string, number>) {
-    if (scripts.has(file)) return;
-    const source = readFileSync(path.join(dist, file), 'utf8');
-    scripts.set(file, kb(source));
-    addImports(source, path.posix.dirname(file), scripts);
+  // Weighs a script, unless it is from another site, and what it imports up front
+  function add(address: string, base: string, scripts: Map<string, number>) {
+    const { origin, pathname, href } = new URL(address, base);
+    if (origin !== SITE || scripts.has(pathname)) return;
+    const source = readFileSync(path.join(dist, decodeURIComponent(pathname)), 'utf8');
+    scripts.set(pathname, kb(source));
+    addImports(source, href, scripts);
   }
-  function addImports(source: string, folder: string, scripts: Map<string, number>) {
-    for (const [, imported = ''] of source.matchAll(IMPORT)) {
-      addWithImports(path.posix.resolve(folder, imported), scripts);
+  function addImports(source: string, base: string, scripts: Map<string, number>) {
+    for (const { type, specifier } of parse(source)[0]) {
+      // import('./map.js') loads later, so it doesn't count
+      if (specifier && type !== 'dynamic') add(specifier, base, scripts);
     }
   }
 
   return readPages(dist).map(({ route, html }) => {
     const scripts = new Map<string, number>();
     for (const [tag] of html.matchAll(SCRIPT_FILES)) {
-      for (const [, address = ''] of tag.matchAll(FILE)) {
-        const url = new URL(address, SITE + route);
-        // A script from another site can't be weighed here
-        if (url.origin === SITE) addWithImports(decodeURIComponent(url.pathname), scripts);
-      }
+      for (const [, address = ''] of tag.matchAll(FILE)) add(address, SITE + route, scripts);
     }
     const inline = [...html.matchAll(INLINE_SCRIPT)].map(match => match[1]).join('\n');
-    addImports(inline, path.posix.dirname(route), scripts);
+    addImports(inline, SITE + route, scripts);
     const js = [...scripts.values()].reduce((sum, size) => sum + size, inline ? kb(inline) : 0);
     return { route, js, html: kb(html) };
   });
