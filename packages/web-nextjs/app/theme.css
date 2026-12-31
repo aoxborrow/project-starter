@@ -85,7 +85,7 @@
 
    background is the page, and card and popover sit on it: the same white in light, and each a
    step lighter than the one under it in dark. primary is the brand's 600 on both pages,
-   dark enough for a white label */
+   under a white label */
 :root {
   color-scheme: light;
   /* shadcn's base corner, a little tighter than its stock 0.625rem. rounded-lg is this value
