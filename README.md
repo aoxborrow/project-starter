@@ -2,6 +2,8 @@
 
 The new-project monorepo. `AGENTS.md` and `CLAUDE.md` are symlinks to this file.
 
+**This site is hidden from search engines until launch.** Every page and file tells them not to index it. To launch, set `ALLOW_INDEXING` to `true` in `packages/web/indexing.ts` and deploy.
+
 ## Layout
 
 Yarn 4 workspaces under `packages/*`, scope `@new-project/*`:
@@ -29,7 +31,7 @@ The site runs on http://localhost:4000 and the backend on http://localhost:4001.
 
 Run from the repo root. Use `yarn workspace @new-project/<package> <script>` to target one package.
 
-- `yarn dev`: every package that has a `dev` script, together
+- `yarn dev`: site and backend together (`yarn dev:web` or `yarn dev:backend` for one). When either command exits, both stop. A backend that crashes doesn't exit: it waits for a change to its files and starts again
 - `yarn build`: build the site and check the weight of its pages
 - `yarn lint`: boundaries, types, eslint and prettier
 - `yarn lint:fix`: fix what eslint and prettier can

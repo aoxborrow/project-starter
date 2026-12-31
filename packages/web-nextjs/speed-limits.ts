@@ -1,6 +1,6 @@
 // Every speed limit of the site, in one place. Going over one is a failure, never a warning. When
 // that happens, look for an obvious cause, and if there is none ask before raising the limit
-// (README.md, Speed checks): don't bend the code to fit under it.
+// (the root README, Speed checks): don't bend the code to fit under it.
 
 // What a page may weigh, in KB gzipped: the JavaScript it loads before anyone clicks, and its
 // HTML. `yarn build` checks it
