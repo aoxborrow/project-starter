@@ -5,7 +5,7 @@
     "types": ["node", "vitest/globals"],
     "allowJs": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],

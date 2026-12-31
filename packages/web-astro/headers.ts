@@ -12,7 +12,7 @@ export function headersFile(allowIndexing: boolean): string {
     ],
     // a file here has a new name whenever its content changes
     ['/_astro/*', ['Cache-Control: public, max-age=31536000, immutable']],
-    // the pages say it in a meta tag too (app/layouts/Base.astro). A header also covers what isn't
+    // the pages say it in a meta tag too (src/layouts/Base.astro). A header also covers what isn't
     // a page: an image, a PDF. The site's workers.dev addresses stay hidden after launch
     [allowIndexing ? 'https://:worker.:account.workers.dev/*' : '/*', ['X-Robots-Tag: noindex']],
   ];

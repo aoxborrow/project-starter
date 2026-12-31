@@ -2,7 +2,7 @@
 
 The new-project monorepo. `AGENTS.md` and `CLAUDE.md` are symlinks to this file.
 
-**This site is hidden from search engines until launch.** Every page and file tells them not to index it. To launch, set `ALLOW_INDEXING` to `true` in `packages/web/indexing.ts` and deploy.
+**This site is hidden from search engines until launch.** Every page and file tells them not to index it. To launch, set `ALLOW_INDEXING` to `true` in `indexing.ts` in `packages/web`, and deploy.
 
 ## Layout
 
@@ -47,7 +47,7 @@ Run from the repo root. Use `yarn workspace @new-project/<package> <script>` to 
 
 ## Speed checks
 
-Every limit is in `packages/web/speed-limits.ts`, and going over one is a failure.
+Every limit is in `speed-limits.ts` in `packages/web`, and going over one is a failure.
 
 - **Page weight**, on every build: the JavaScript a page loads first and its HTML, gzipped. Chunks that load later don't count. One page can have a limit of its own.
 - **Lighthouse**, on demand: the scores and timings of the home page and any other page listed there, each the median of three runs.
@@ -61,7 +61,7 @@ The limits are there to start a conversation, not to be fought. When you hit one
 
 ## Conventions
 
-- Import with the `@/` alias, never `../`. It points at the package root in `web` and at `src` in `backend` and `edge`
+- Import with the `@/` alias, never `../`. It points at `src`, or at the package root in a Next.js `web`
 - Put any shape that crosses the HTTP boundary in `shared` as a Zod schema
 - Name tests `*.test.ts` or `*.test.tsx`
 - Prettier leaves Markdown and `docs/` alone
