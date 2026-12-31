@@ -31,7 +31,10 @@ it('weighs what a page loads first, and not its lazy chunks', () => {
     '<script src="../_astro/shared.js"></script><script src="https://example.com/x.js"></script>'
   );
   write('blog/plain.html', '<p>No script</p><script type="application/ld+json">{}</script>');
-  write('inline.html', `<script type="module">import"/_astro/shared.js";${script(3)}</script>`);
+  write(
+    'inline.html',
+    `<script type="module">import"/_astro/shared.js";// import "./gone.js"\nconst text = 'import "./gone.js"';${script(3)}</script>`
+  );
   write(
     'island.html',
     '<astro-island component-url="/_astro/island.js" renderer-url="/_astro/client.js" client="load"></astro-island>'
