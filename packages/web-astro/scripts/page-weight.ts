@@ -12,10 +12,12 @@ interface PageWeight {
   html: number;
 }
 
+// Stands in for the site's address, to read the links of a page as a browser does
+export const SITE = 'http://site.invalid';
+
 // The script files a page names: its own, and those of its islands
 const SCRIPT_FILES = /<(?:script|astro-island)\b[^>]*>|<link\b[^>]*rel="modulepreload"[^>]*>/g;
-const FILE =
-  /\b(?:src|href|component-url|renderer-url|before-hydration-url)="(\/[^"/?#][^"?#]*)[^"]*"/g;
+const FILE = /\s(?:src|href|component-url|renderer-url|before-hydration-url)="([^"]+)"/g;
 // A script written into the page, but for one that only holds data
 const INLINE_SCRIPT =
   /<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g;
@@ -52,7 +54,11 @@ export function measure(dist: string): PageWeight[] {
   return readPages(dist).map(({ route, html }) => {
     const scripts = new Map<string, number>();
     for (const [tag] of html.matchAll(SCRIPT_FILES)) {
-      for (const [, file = ''] of tag.matchAll(FILE)) addWithImports(file, scripts);
+      for (const [, address = ''] of tag.matchAll(FILE)) {
+        const url = new URL(address, SITE + route);
+        // A script from another site can't be weighed here
+        if (url.origin === SITE) addWithImports(decodeURIComponent(url.pathname), scripts);
+      }
     }
     const inline = [...html.matchAll(INLINE_SCRIPT)].map(match => match[1]).join('\n');
     addImports(inline, path.posix.dirname(route), scripts);

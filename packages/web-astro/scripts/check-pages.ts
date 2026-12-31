@@ -3,13 +3,12 @@
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { HtmlValidate } from 'html-validate';
-import { readPages } from './page-weight';
+import { readPages, SITE } from './page-weight';
 
 // A tag that names an address. Scripts and comments go first: what looks like a tag there isn't one
 const NOT_TAGS = /(<script\b[^>]*>)[\s\S]*?<\/script>|<!--[\s\S]*?-->/g;
 const LINK = /<[a-z][^>]*?\s(?:href|src)="([^"]*)"/g;
 const ID = /<[a-z][^>]*?\sid="([^"]*)"/g;
-const HOST = 'http://site.invalid';
 
 export function brokenLinks(dist: string): string[] {
   const pages = readPages(dist).map(({ route, html }) => ({
@@ -23,9 +22,9 @@ export function brokenLinks(dist: string): string[] {
 
   return pages.flatMap(({ route, html }) =>
     [...html.matchAll(LINK)].flatMap(([, link = '']) => {
-      const url = new URL(link.replaceAll('&amp;', '&'), HOST + route);
+      const url = new URL(link.replaceAll('&amp;', '&'), SITE + route);
       // The API is the Worker's (packages/edge)
-      if (url.origin !== HOST || url.pathname.startsWith('/api/')) return [];
+      if (url.origin !== SITE || url.pathname.startsWith('/api/')) return [];
       const address = decodeURIComponent(url.pathname);
       const id = decodeURIComponent(url.hash.slice(1));
       const page = ids.get(address);
