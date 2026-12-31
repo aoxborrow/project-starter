@@ -73,7 +73,7 @@ function split(text, separator) {
   return parts;
 }
 
-// an arbitrary value: [#0f172b], [red], [color:var(--edge)], (--edge), (color:--edge)
+// an arbitrary value: [#171717], [red], [color:var(--edge)], (--edge), (color:--edge)
 function isArbitraryColor(inner, root) {
   const hint = /^([a-z-]+):(.*)$/.exec(inner);
   if (hint) return hint[1] === 'color';
@@ -84,7 +84,7 @@ function isArbitraryColor(inner, root) {
 
 function isColor(utility) {
   if (utility === 'same') return true;
-  // an arbitrary property: [color:red], [--edge:#0f172b]
+  // an arbitrary property: [color:red], [--edge:#171717]
   if (utility.startsWith('[')) {
     const property = /^\[([\w-]+):(.+)\]$/.exec(utility);
     if (!property) return false;

@@ -14,7 +14,7 @@ const colors = {
   // It follows the theme, and brand doesn't (tailwind.config.js)
   primary: brand,
   // gray: the site-wide gray. Changing this one line retints the whole site
-  gray: twColors.slate,
+  gray: twColors.neutral,
 };
 
 export default Object.fromEntries(

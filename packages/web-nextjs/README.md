@@ -23,7 +23,7 @@ Run from the repo root.
 
 The components and the theme are stock shadcn, at this site's colors. What differs from stock is listed here, and nothing else should: change the tokens before changing a component.
 
-**Colors.** The palettes are in `tailwind.colors.js`: Tailwind's own, plus `brand` (the brand's color, Tailwind's blue). `primary` is another name for `brand`, and `gray` is Tailwind's slate. Every palette has all nineteen stops, 50 to 950 by fifties.
+**Colors.** The palettes are in `tailwind.colors.js`: Tailwind's own, plus `brand` (the brand's color, Tailwind's blue). `primary` is another name for `brand`, and `gray` is Tailwind's neutral. Every palette has all nineteen stops, 50 to 950 by fifties.
 
 **Tokens.** A component takes its colors from the tokens in `app/theme.css`, never a hex code:
 
