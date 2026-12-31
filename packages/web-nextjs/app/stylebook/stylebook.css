@@ -1,0 +1,20 @@
+/* /stylebook's CSS, which only `next dev` builds (its page is page.dev.tsx): the utilities that the
+   patterns and the components' stories use, which app/globals.css leaves out of its scan, and
+   the ones the stylebook sets its samples in (specimens.css). The site's CSS is on the page
+   already, from the root layout, so this adds utilities alone, in the same theme. The
+   stylebook's own frame has its styles in a file of its own, which the page imports.
+
+   It builds every utility over again, the site's too, and not only the ones /stylebook adds. Two
+   builds share the utilities layer, and this one comes last: were it to hold `hidden` without
+   the site's `sm:block`, its `hidden` would come after that `sm:block` and win. Holding both,
+   it puts them in the right order itself */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '../theme.css';
+@import '@aoxborrow/stylebook/specimens.css';
+
+/* what app/globals.css leaves out for reasons of its own */
+@source not '../../components/ui/.upstream';
+@source not '../../scripts';
+@source not '../../eslint';
+@source not '../../**/*.test.{ts,tsx}';

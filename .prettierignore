@@ -1,0 +1,14 @@
+# Generated
+.yarn
+.next
+.astro
+.lighthouse
+next-env.d.ts
+packages/*/dist
+
+# Prose is written by hand, and so is whatever docs/ collects
+*.md
+docs
+
+# Stock shadcn components as the CLI wrote them
+packages/*/components/ui/.upstream

@@ -1,0 +1,49 @@
+# Makes a site of each flavor with setup.ts and checks it. Only the starter has this workflow
+name: Starter
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starter-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    name: Generate ${{ matrix.flavor }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [nextjs]
+    env:
+      SITE: ${{ github.workspace }}/../my-site
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: corepack enable
+      - run: node setup.ts my-site ${{ matrix.flavor }} "$SITE"
+
+      - name: No name of the starter's is left
+        working-directory: ${{ env.SITE }}
+        run: |
+          ! grep -rnE 'new-project|project-starter|web-${{ matrix.flavor }}' . --exclude-dir=node_modules --exclude-dir=.yarn
+          test "$(readlink AGENTS.md) $(readlink CLAUDE.md)" = 'README.md README.md'
+
+      - run: yarn lint
+        working-directory: ${{ env.SITE }}
+      - run: yarn test
+        working-directory: ${{ env.SITE }}
+      - run: yarn build
+        working-directory: ${{ env.SITE }}

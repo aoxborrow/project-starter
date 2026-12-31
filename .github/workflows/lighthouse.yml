@@ -1,0 +1,41 @@
+# Lighthouse on the built site, with the limits in the web package's speed-limits.ts. It only runs
+# when somebody starts it: gh workflow run lighthouse.yml --ref <branch>
+name: Lighthouse
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/cache@v6
+        with:
+          path: .yarn/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      - run: corepack enable
+      - run: yarn install --immutable
+      # Builds the site, then measures it with the runner's Chrome. The results are in the run's summary
+      - run: yarn lighthouse
+
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: packages/*/.lighthouse
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,39 @@
+{
+  "name": "new-project",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "yarn workspaces foreach -Api -j unlimited --include '@new-project/*' run dev",
+    "build": "yarn workspaces foreach -Apt --include '@new-project/*' run build",
+    "lint": "yarn lint:boundaries && yarn typecheck && yarn workspaces foreach -Ap --include '@new-project/*' run lint && yarn format",
+    "lint:fix": "yarn workspaces foreach -Ap --include '@new-project/*' run lint --fix && yarn format:fix",
+    "lint:boundaries": "eslint --config eslint.config.boundaries.mjs --no-inline-config --max-warnings 0 'packages/*/**/*.{ts,tsx}'",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write --list-different .",
+    "test": "vitest run",
+    "typecheck": "yarn workspaces foreach -Ap --include '@new-project/*' run typecheck",
+    "lighthouse": "yarn build && yarn workspaces foreach -Ai --include '@new-project/web*' run lighthouse"
+  },
+  "packageManager": "yarn@4.19.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "typescript-native": "npm:typescript@7.0.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

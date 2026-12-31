@@ -1,0 +1,26 @@
+# Weekly dependency PRs: minor and patch versions only for npm (which covers Yarn too), grouped
+# into one PR per ecosystem
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directories:
+      - '/'
+      - '/packages/*'
+    schedule:
+      interval: 'weekly'
+      day: 'wednesday'
+      time: '07:00'
+      timezone: 'America/Los_Angeles'
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      all-dependencies:
+        patterns: ['*']
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      actions:
+        patterns: ['*']
