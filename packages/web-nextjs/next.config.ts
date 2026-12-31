@@ -1,6 +1,7 @@
 import os from 'node:os';
 import type { NextConfig } from 'next';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
+import { ALLOW_INDEXING } from './indexing';
 
 // /stylebook, the design system (app/stylebook), is routed by `next dev` only: its route file is a
 // page.dev.tsx, which only the dev server's pageExtensions name, so a build has no /stylebook
@@ -35,6 +36,12 @@ const nextConfig = (phase: string): NextConfig => ({
       ? DEV_PAGE_EXTENSIONS
       : PAGE_EXTENSIONS,
   allowedDevOrigins: phase === PHASE_DEVELOPMENT_SERVER ? OWN_HOSTS : undefined,
+  // the pages say it in their metadata too (app/layout.tsx). A header also covers what isn't a
+  // page: an image, a PDF
+  headers: () =>
+    ALLOW_INDEXING
+      ? []
+      : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }],
 });
 
 export default nextConfig;

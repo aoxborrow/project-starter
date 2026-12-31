@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
+import { ALLOW_INDEXING } from '@/indexing';
 import { LIGHTHOUSE, LIGHTHOUSE_PAGES } from '@/speed-limits';
 
 const RUNS = 3;
@@ -13,6 +14,8 @@ const REPORTS = '.lighthouse';
 const SITE_PORT = 4100;
 const BACKEND_PORT = 4101;
 const SITE = `http://localhost:${SITE_PORT}`;
+// the audit that fails a page for its noindex, which a hidden site has on purpose
+const SKIPPED_AUDITS = ALLOW_INDEXING ? [] : ['is-crawlable'];
 
 type Metric = keyof typeof LIGHTHOUSE;
 const SCORES: Metric[] = ['performance', 'accessibility', 'bestPractices', 'seo'];
@@ -70,7 +73,11 @@ async function run(page: string, report: string): Promise<Record<Metric, number>
   const chromeFlags = ['--headless=new', ...(process.env.CI ? ['--no-sandbox'] : [])];
   const chrome = await launch({ chromeFlags });
   try {
-    const result = await lighthouse(SITE + page, { port: chrome.port, output: 'html' });
+    const result = await lighthouse(SITE + page, {
+      port: chrome.port,
+      output: 'html',
+      skipAudits: SKIPPED_AUDITS,
+    });
     if (!result || result.lhr.runtimeError) {
       fail(`${page}: ${result?.lhr.runtimeError?.message ?? 'Lighthouse gave no result'}`);
     }
@@ -117,6 +124,12 @@ for (const page of LIGHTHOUSE_PAGES) {
   }
 }
 
+if (SKIPPED_AUDITS.length > 0) {
+  table.push(
+    '',
+    `Skipped: ${SKIPPED_AUDITS.join(', ')}. The site is hidden from search engines (indexing.ts), so the seo score leaves it out.`
+  );
+}
 console.log(`\n${table.join('\n')}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Lighthouse\n\n${table.join('\n')}\n`);

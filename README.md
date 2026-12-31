@@ -2,6 +2,8 @@
 
 The new-project monorepo. `AGENTS.md` and `CLAUDE.md` are symlinks to this file.
 
+**This site is hidden from search engines until launch.** Every page and file tells them not to index it. To launch, set `ALLOW_INDEXING` to `true` in `packages/web/indexing.ts` and deploy.
+
 ## Layout
 
 Yarn 4 workspaces under `packages/*`, scope `@new-project/*`:

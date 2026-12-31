@@ -19,6 +19,8 @@ The arguments are the site's name, the flavor and the folder. The script asks fo
 
 The folder may exist already, say as a repository with only docs in it. Nothing in it is overwritten: where it has a file of the same name, the starter's goes beside it (`README.starter.md`, `.gitignore.starter`), and the script lists what to merge. It stops at a folder that has a `package.json` or a `packages` folder.
 
+A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in its `packages/web/indexing.ts`.
+
 ## Work on it
 
 The repository is a working project of its own, so `yarn install`, `yarn dev`, `yarn lint`, `yarn test` and `yarn build` run in it as they do in a site.
