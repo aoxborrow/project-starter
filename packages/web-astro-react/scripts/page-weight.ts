@@ -14,12 +14,14 @@ interface PageWeight {
 
 // The script files a page names: its own, and those of its islands
 const SCRIPT_FILES = /<(?:script|astro-island)\b[^>]*>|<link\b[^>]*rel="modulepreload"[^>]*>/g;
-const FILE = /\b(?:src|href|component-url|renderer-url|before-hydration-url)="(\/[^"/][^"]*)"/g;
+const FILE =
+  /\b(?:src|href|component-url|renderer-url|before-hydration-url)="(\/[^"/?#][^"?#]*)[^"]*"/g;
 // A script written into the page, but for one that only holds data
 const INLINE_SCRIPT =
   /<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g;
 // What a script imports up front. import('./map.js') loads later, so it doesn't count
-const IMPORT = /(?:^|[;\s}])(?:import|export)\s*(?:[^"'()]*?\bfrom\s*)?["'](\.{1,2}\/[^"']+)["']/g;
+const IMPORT =
+  /(?:^|[;\s}])(?:import|export)\s*(?:[^"'()]*?\bfrom\s*)?["'](\.{0,2}\/(?!\/)[^"'?#]+)[^"']*["']/g;
 
 // The built pages: the address of each, and its HTML
 export function readPages(dist: string): { route: string; html: string }[] {
@@ -39,8 +41,11 @@ export function measure(dist: string): PageWeight[] {
     if (scripts.has(file)) return;
     const source = readFileSync(path.join(dist, file), 'utf8');
     scripts.set(file, kb(source));
+    addImports(source, path.posix.dirname(file), scripts);
+  }
+  function addImports(source: string, folder: string, scripts: Map<string, number>) {
     for (const [, imported = ''] of source.matchAll(IMPORT)) {
-      addWithImports(path.posix.join(path.posix.dirname(file), imported), scripts);
+      addWithImports(path.posix.resolve(folder, imported), scripts);
     }
   }
 
@@ -50,6 +55,7 @@ export function measure(dist: string): PageWeight[] {
       for (const [, file = ''] of tag.matchAll(FILE)) addWithImports(file, scripts);
     }
     const inline = [...html.matchAll(INLINE_SCRIPT)].map(match => match[1]).join('\n');
+    addImports(inline, path.posix.dirname(route), scripts);
     const js = [...scripts.values()].reduce((sum, size) => sum + size, inline ? kb(inline) : 0);
     return { route, js, html: kb(html) };
   });
