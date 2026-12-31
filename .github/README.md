@@ -28,7 +28,7 @@ The repository is a working project of its own, so `yarn install`, `yarn dev`, `
 - `new-project` stands for the site's name, and `web-<flavor>` for `web`. The script replaces both wherever they appear.
 - These stay here: this file, `setup.ts`, `LICENSE` and `.github/workflows/starter.yml`, which makes a site of each flavor and checks it.
 
-To add a flavor, add its packages, a line in `FLAVORS` in `setup.ts` and its name in `starter.yml`.
+To add a flavor, add its packages, a line in `FLAVORS` in `setup.ts` and its name in `starter.yml`. The root `dev` scripts name `web-nextjs` and `backend`, so they fit only the `nextjs` flavor as they are.
 
 ## License
 

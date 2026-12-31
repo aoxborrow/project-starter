@@ -18,10 +18,10 @@ node_modules
 
 # Build output (any workspace)
 **/.next/
-**/out/
-# Only at the top of a package: a source folder named build or dist must not vanish
+# Only at the top of a package: a source folder named build, dist or out must not vanish
 /packages/*/build/
 /packages/*/dist/
+/packages/*/out/
 
 # Debug
 npm-debug.log*
