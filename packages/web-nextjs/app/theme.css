@@ -84,8 +84,8 @@
    themes (a code panel).
 
    background is the page, and card and popover sit on it: the same white in light, and each a
-   step lighter than the one under it in dark. primary is the brand's coral on both pages,
-   under a white label */
+   step lighter than the one under it in dark. primary is the brand's 600 on both pages,
+   dark enough for a white label */
 :root {
   color-scheme: light;
   /* shadcn's base corner, a little tighter than its stock 0.625rem. rounded-lg is this value
@@ -116,7 +116,7 @@
   --card-foreground: var(--ui-700);
   --popover: var(--color-white);
   --popover-foreground: var(--ui-700);
-  --primary: var(--color-primary-500);
+  --primary: var(--color-primary-600);
   --primary-foreground: var(--color-white);
   --secondary: var(--ui-100);
   --secondary-foreground: var(--ui-800);
@@ -129,8 +129,8 @@
   --input: var(--ui-300);
   /* a light gray focus ring, like stock shadcn's neutral theme */
   --ring: var(--color-gray-350);
-  --chart-1: var(--color-denim-600);
-  --chart-2: var(--color-primary-500);
+  --chart-1: var(--primary);
+  --chart-2: var(--color-pink-600);
   --chart-3: var(--color-emerald-600);
   --chart-4: var(--color-amber-500);
   --chart-5: var(--color-violet-500);
