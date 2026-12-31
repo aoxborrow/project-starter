@@ -1,14 +1,31 @@
 import twColors from 'tailwindcss/colors';
 import { expandPalette } from './tailwind.utils.js';
 
-// the brand's color: one of Tailwind's palettes, or stops of your own from 50 to 950
-const brand = twColors.blue;
+// a palette of the site's own, a muted blue. One like it needs 50, 950 and only the stops you care
+// about in between: the rest are filled in (tailwind.utils.js)
+const denim = {
+  50: '#f2f8fc',
+  100: '#e4eff8',
+  200: '#c7e1f2',
+  300: '#9bcdeb',
+  400: '#6ab3e1',
+  500: '#529cd4',
+  600: '#3c7eb7',
+  650: '#3470a5',
+  700: '#2e6698',
+  800: '#28557d',
+  900: '#264765',
+  950: '#192d41',
+};
 
-// the site's palettes: Tailwind's own, and the names the theme goes by. A palette needs only the
-// stops it wants to set by hand, 50 and 950 among them: the rest are filled in between them
-// (tailwind.utils.js), so every one has the same nineteen, 50 to 950 by fifties
+// the brand's color. It can be one of Tailwind's palettes instead: twColors.blue
+const brand = denim;
+
+// the site's palettes: Tailwind's own, denim, and the names the theme goes by. Every one has the
+// same nineteen stops, 50 to 950 by fifties
 const colors = {
   ...twColors,
+  denim,
   brand,
   // primary: the brand's color under the name shadcn uses, for the logo, icons and filled buttons.
   // It follows the theme, and brand doesn't (tailwind.config.js)

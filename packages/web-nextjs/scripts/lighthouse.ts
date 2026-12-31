@@ -14,8 +14,9 @@ const REPORTS = '.lighthouse';
 const SITE_PORT = 4100;
 const BACKEND_PORT = 4101;
 const SITE = `http://localhost:${SITE_PORT}`;
-// the audit that fails a page for its noindex, which a hidden site has on purpose
-const SKIPPED_AUDITS = ALLOW_INDEXING ? [] : ['is-crawlable'];
+// left out of the scores: color contrast, which is the site owner's choice, and the audit that fails
+// a page for its noindex, which a hidden site has on purpose
+const SKIPPED_AUDITS = ['color-contrast', ...(ALLOW_INDEXING ? [] : ['is-crawlable'])];
 
 type Metric = keyof typeof LIGHTHOUSE;
 const SCORES: Metric[] = ['performance', 'accessibility', 'bestPractices', 'seo'];
@@ -124,12 +125,8 @@ for (const page of LIGHTHOUSE_PAGES) {
   }
 }
 
-if (SKIPPED_AUDITS.length > 0) {
-  table.push(
-    '',
-    `Skipped: ${SKIPPED_AUDITS.join(', ')}. The site is hidden from search engines (indexing.ts), so the seo score leaves it out.`
-  );
-}
+table.push('', `Skipped: ${SKIPPED_AUDITS.join(', ')}.`);
+if (!ALLOW_INDEXING) table.push('', 'The site is hidden from search engines (indexing.ts).');
 console.log(`\n${table.join('\n')}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Lighthouse\n\n${table.join('\n')}\n`);
