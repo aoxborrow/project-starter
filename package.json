@@ -10,7 +10,9 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "yarn workspaces foreach -Api -j unlimited --include '@new-project/*' run dev",
+    "dev": "concurrently --kill-others --names backend,web -c cyan,green \"yarn dev:backend\" \"yarn dev:web\"",
+    "dev:backend": "yarn workspace @new-project/backend dev",
+    "dev:web": "yarn workspace @new-project/web-nextjs dev",
     "build": "yarn workspaces foreach -Apt --include '@new-project/*' run build",
     "lint": "yarn lint:boundaries && yarn typecheck && yarn workspaces foreach -Ap --include '@new-project/*' run lint && yarn format",
     "lint:fix": "yarn workspaces foreach -Ap --include '@new-project/*' run lint --fix && yarn format:fix",
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",

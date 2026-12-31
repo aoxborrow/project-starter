@@ -17,4 +17,5 @@ The site calls it at `/api/*`, which its proxy forwards here without the `/api`.
 2. In `packages/web-nextjs`, delete `proxy.ts`, `lib/api.ts`, `.env.example`, `components/BackendStatus.tsx` and its test, and take `BackendStatus` out of `app/page.tsx`.
 3. In `packages/web-nextjs/scripts/lighthouse.ts`, take out the backend's `start(…)`, the `waitFor` on its port and `BACKEND_URL`, and wait for `SITE` in place of `/api/health`.
 4. Empty `packages/shared/src/api.ts` of what nothing uses, or delete the package and take it out of the site's `package.json` and `next.config.ts`.
-5. Run `yarn install`, and take the backend out of the root README.
+5. In the root `package.json`, delete `dev:backend` and `dev:web`, make `dev` run `yarn workspace @new-project/web-nextjs dev`, and take out `concurrently`.
+6. Run `yarn install`, and take the backend out of the root README.
