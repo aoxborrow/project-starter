@@ -1,5 +1,5 @@
 // the site style for shadcn components (README.md, UI components): rebuilds
-// components/ui/<name>.tsx from the stock copy in components/ui/.upstream/<name>.tsx, applying
+// src/components/ui/<name>.tsx from the stock copy in src/components/ui/.upstream/<name>.tsx, applying
 // the rewrites below, then eslint --fix and Prettier in the order `yarn lint:fix` runs them
 //
 //   yarn workspace @new-project/web-astro-react ui:style           rebuild every component
@@ -12,7 +12,7 @@ import { ESLint } from 'eslint';
 import prettier from 'prettier';
 
 const WEB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const UI_DIR = path.join(WEB_DIR, 'components/ui');
+export const UI_DIR = path.join(WEB_DIR, 'src/components/ui');
 export const UPSTREAM_DIR = path.join(UI_DIR, '.upstream');
 // name -> where each stock copy came from (the registry serves no item versions, so the CLI
 // version and the date stand in for one)
@@ -79,7 +79,7 @@ export const RULES: Rule[] = [
     find: '      if (setOpenProp) {\n        setOpenProp(openState)\n      } else {\n        _setOpen(openState)\n      }\n',
     replaceWith: '      setOpenProp?.(openState)\n      _setOpen(openState)\n',
   },
-  // every component joins its classes with the site's cn (lib/utils.ts), and not the bare
+  // every component joins its classes with the site's cn (src/lib/utils.ts), and not the bare
   // package's, so how classes merge is set in one place. Either quote, in case a stock copy was
   // ever reformatted
   {
@@ -265,11 +265,11 @@ export function listStock(): string[] {
     .sort();
 }
 
-// the site's own components in components/ui/, written by hand and not built from a stock copy
+// the site's own components in src/components/ui/, written by hand and not built from a stock copy
 // there is none today: ui:add refuses one named here, and the style check skips it
 export const SITE_COMPONENTS: string[] = [];
 
-// the components in components/ui/ the CLI added, by their output files. A component's stories
+// the components in src/components/ui/ the CLI added, by their output files. A component's stories
 // (button.stories.tsx) sit beside it and are written by hand
 export function listOutputs(): string[] {
   return fs

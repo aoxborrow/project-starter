@@ -20,13 +20,13 @@ const RESTRICTED_IMPORTS = [
 ];
 
 const NO_STYLEBOOK = {
-  group: ['@/app/stylebook', '@/app/stylebook/**'],
-  message: 'Only /stylebook imports from app/stylebook: no build has it.',
+  group: ['@/stylebook', '@/stylebook/**'],
+  message: 'Only /stylebook imports from src/stylebook: no build has it.',
 };
 
 export default defineConfig(
   // the shadcn stock copies, kept as the CLI wrote them (scripts/ui-add.ts)
-  { ignores: ['components/ui/.upstream/**'] },
+  { ignores: ['src/components/ui/.upstream/**'] },
   createEslintConfig({
     dirname: import.meta.dirname,
     env: 'browser',
@@ -48,7 +48,7 @@ export default defineConfig(
     extends: [betterTailwindcss.configs.recommended],
     settings: {
       'better-tailwindcss': {
-        entryPoint: 'app/globals.css',
+        entryPoint: 'src/styles/globals.css',
       },
     },
     rules: {
@@ -66,7 +66,7 @@ export default defineConfig(
   // components/ui a variants call is always an argument of cn()
   {
     files: ['**/*.{ts,tsx,astro}'],
-    ignores: ['components/ui/**'],
+    ignores: ['src/components/ui/**'],
     rules: {
       'no-restricted-syntax': [
         'error',
@@ -84,7 +84,7 @@ export default defineConfig(
   // (eslint/dark-colors.mjs). /stylebook is left out: its boards are shadcn's own
   {
     files: ['**/*.{ts,tsx,astro}'],
-    ignores: ['app/stylebook/**', 'eslint/**'],
+    ignores: ['src/stylebook/**', 'eslint/**'],
     plugins: { site: sitePlugin },
     rules: {
       'site/theme-colors': 'error',
@@ -94,18 +94,18 @@ export default defineConfig(
   // the stock avatar's edge is a hairline blended over the picture, darkening it on the light
   // page and lightening it on the dark one: a blend mode under dark:, kept as the CLI wrote it
   {
-    files: ['components/ui/avatar.tsx'],
+    files: ['src/components/ui/avatar.tsx'],
     rules: { 'site/dark-colors': 'off' },
   },
   // the stock slider's thumb is white on its track in both themes, kept as the CLI wrote it
   {
-    files: ['components/ui/slider.tsx'],
+    files: ['src/components/ui/slider.tsx'],
     rules: { 'site/theme-colors': 'off' },
   },
   // the stock chart, which reads recharts' tooltip and legend payloads, typed any: the type
   // rules that follow an any around are off for it, as the stock copy is kept as written
   {
-    files: ['components/ui/chart.tsx'],
+    files: ['src/components/ui/chart.tsx'],
     rules: {
       '@typescript-eslint/no-unsafe-argument': 'off',
       '@typescript-eslint/no-unsafe-assignment': 'off',
@@ -120,21 +120,21 @@ export default defineConfig(
   {
     // /stylebook is served by the dev server only, so nothing outside it depends on it
     files: ['**/*.{ts,tsx,astro}'],
-    ignores: ['app/stylebook/**'],
+    ignores: ['src/stylebook/**'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [...RESTRICTED_IMPORTS, NO_STYLEBOOK] }],
     },
   },
   {
     // The boards shadcn/create shows a theme on, copied from its repository and kept as written
-    // (app/stylebook/patterns/shadcn/board.tsx): an import a card no longer uses stays
-    files: ['app/stylebook/patterns/shadcn/board-*/**/*.tsx'],
+    // (src/stylebook/patterns/shadcn/board.tsx): an import a card no longer uses stays
+    files: ['src/stylebook/patterns/shadcn/board-*/**/*.tsx'],
     rules: { '@typescript-eslint/no-unused-vars': 'off' },
   },
   {
     // The stock components stand alone: each other, the hooks and lib, and packages
-    files: ['components/ui/**/*.{ts,tsx}'],
-    ignores: ['components/ui/**/*.test.{ts,tsx}'],
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    ignores: ['src/components/ui/**/*.test.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',

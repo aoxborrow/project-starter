@@ -6,7 +6,7 @@ A starting point for a new site: Yarn workspaces, TypeScript, ESLint, Prettier, 
 | --- | --- |
 | `nextjs` | Next.js with Tailwind, shadcn and a [stylebook](https://github.com/aoxborrow/stylebook), and a Hono backend. For an app: pages made per request, accounts, a database |
 | `astro` | Astro with Tailwind, and a Cloudflare Worker for the API. For a site of plain pages: it is all static files, with no React and next to no JavaScript |
-| `astro-react` | The same, plus React and the shadcn components. For a static site with some interactive parts: only a page that has one loads React |
+| `astro-react` | The same, plus React, the shadcn components and the stylebook. For a static site with some interactive parts: only a page that has one loads React |
 
 ## Use it
 
@@ -23,7 +23,7 @@ A new site has a denim blue primary color, neutral grays, the Inter font and sli
 
 The folder may exist already, say as a repository with only docs in it. Nothing in it is overwritten: where it has a file of the same name, the starter's goes beside it (`README.starter.md`, `.gitignore.starter`), and the script lists what to merge. It stops at a folder that has a `package.json` or a `packages` folder.
 
-A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in its `packages/web/indexing.ts`.
+A new site is hidden from search engines until you set `ALLOW_INDEXING` to `true` in `indexing.ts`, in its `packages/web`.
 
 ## Work on it
 

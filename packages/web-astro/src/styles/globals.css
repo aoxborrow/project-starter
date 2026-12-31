@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+/* the scripts and the tests, whose class names no page renders */
+@source not '../../scripts';
+@source not '../../**/*.test.ts';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* a pointer on what can be clicked, which Tailwind leaves at the default arrow */
+  :is(button, summary, select, label[for]):not(:disabled) {
+    cursor: pointer;
+  }
+}
