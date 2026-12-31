@@ -84,7 +84,7 @@
    themes (a code panel).
 
    background is the page, and card and popover sit on it: the same white in light, and each a
-   step lighter than the one under it in dark. primary is the brand's 600 on both pages,
+   step lighter than the one under it in dark. primary is the brand's 650 on both pages,
    under a white label */
 :root {
   color-scheme: light;
@@ -116,7 +116,7 @@
   --card-foreground: var(--ui-700);
   --popover: var(--color-white);
   --popover-foreground: var(--ui-700);
-  --primary: var(--color-primary-600);
+  --primary: var(--color-primary-650);
   --primary-foreground: var(--color-white);
   --secondary: var(--ui-100);
   --secondary-foreground: var(--ui-800);
