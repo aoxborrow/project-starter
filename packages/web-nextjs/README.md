@@ -20,13 +20,13 @@ Run from the repo root.
 
 The components and the theme are stock shadcn, at this site's colors. What differs from stock is listed here, and nothing else should: change the tokens before changing a component.
 
-**Colors.** The palettes are in `tailwind.colors.js`: Tailwind's own, plus `fire` (the brand's color, a coral) and `denim` (a muted blue). `primary` is another name for `fire`, and `gray` is Tailwind's stone. Every palette has all nineteen stops, 50 to 950 by fifties.
+**Colors.** The palettes are in `tailwind.colors.js`: Tailwind's own, plus `brand` (the brand's color, Tailwind's blue). `primary` is another name for `brand`, and `gray` is Tailwind's slate. Every palette has all nineteen stops, 50 to 950 by fifties.
 
 **Tokens.** A component takes its colors from the tokens in `app/theme.css`, never a hex code:
 
 - shadcn's set: `background`, `foreground`, `card`, `popover`, `muted`, `primary`, `secondary`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-1` to `chart-5` and `sidebar-*`.
 - `ui-50` to `ui-950`: the gray scale in a form that follows the theme. Use it for text, borders and fills that need to read in light and dark. `gray-*` stays fixed, for what is dark in both.
-- `primary-*` and `denim-*` shift one stop lighter in dark mode. `fire-*` doesn't.
+- `primary-*` shifts one stop lighter in dark mode. `brand-*` doesn't. The `primary` token is a fill under a white label, the same in both, so write colored text as `text-primary-600`.
 
 There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light; `/stylebook` has one.
 
@@ -54,3 +54,13 @@ Two lint rules of the site's own keep the themes in step (`eslint/`). `/styleboo
 - A pattern is a file named `<Name>.pattern.tsx` under `app/stylebook/patterns`, whose default export is the component. It shows up by itself.
 - A component's stories go beside it as `<Component>.stories.tsx`, in Storybook's format, and show up under Components, in the category its title names (`Content/Logo`). `components/Logo.stories.tsx` is the one to copy. Storybook isn't installed: the stylebook reads the stories itself, and a stories file takes its `Meta` and `StoryObj` types from `@aoxborrow/stylebook/csf`.
 - The stock components' stories are the package's, copied in beside them. After adding a component with `ui:add`, copy its stories with `yarn workspace @new-project/web-nextjs ui:stories <name>`. `stylebook.test.ts` fails a stock component without stories, and a component with stories that the site doesn't use.
+
+### Change the look
+
+- **Brand color:** the `brand` line in `tailwind.colors.js`. Give it another Tailwind palette (`twColors.teal`) or your own stops (`{ 50: '#…', 500: '#…', 950: '#…' }`; the ones you leave out are filled in).
+- **Gray scale:** the `gray` line in the same file, and `baseColor` in `components.json` to match. `gray-*` is always the scale chosen here, not Tailwind's own gray.
+- **Corners:** `--radius` in `app/theme.css`.
+- **Font:** the `next/font` import in `app/layout.tsx`. Keep its variable named `--font-sans`.
+- **Favicon:** `app/icon.svg` can't read the theme, so put the new color's hex code in it.
+
+Then look at `/stylebook` in light and dark. White text on `--primary` needs a contrast of 4.5:1: if the brand's 600 is too light for that, use a darker stop in `app/theme.css`.
