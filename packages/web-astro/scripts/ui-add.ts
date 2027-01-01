@@ -25,12 +25,14 @@ if (names.length === 0) {
   process.exit(1);
 }
 
-const before = new Map(
-  readdirSync(SRC, { recursive: true, withFileTypes: true })
-    .filter(entry => entry.isFile())
-    .map(entry => path.join(entry.parentPath, entry.name))
-    .map(file => [file, readFileSync(file)])
-);
+const read = () =>
+  new Map(
+    readdirSync(SRC, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile())
+      .map(entry => path.join(entry.parentPath, entry.name))
+      .map(file => [file, readFileSync(file)])
+  );
+const before = read();
 const isNamed = (file: string) =>
   names.some(name =>
     ['ui', 'examples'].some(folder =>
@@ -38,6 +40,10 @@ const isNamed = (file: string) =>
     )
   );
 
+// ctrl-c stops the CLI, which makes the call below throw. Without a handler it would stop this
+// script too, before the files are put back. It runs with node, since tsx kills a script that is slow
+// to answer ctrl-c
+process.on('SIGINT', () => {});
 try {
   const items = names.flatMap(name => [`@fulldev/${name}`, `@fulldev/${name}-examples`]);
   yarn('dlx', '-q', SHADCN, 'add', ...items, '--yes', '--overwrite');
@@ -46,5 +52,12 @@ try {
     if (!(overwrite && isNamed(file))) writeFileSync(file, content);
   }
 }
-yarn('run', '-T', 'eslint', '--fix', 'src/components/ui');
-yarn('run', '-T', 'prettier', '--write', '--log-level', 'warn', 'src/components/ui');
+// the components it wrote. The examples stay as they came
+const written = [...read()]
+  .filter(([file, content]) => !before.get(file)?.equals(content))
+  .map(([file]) => file)
+  .filter(file => file.startsWith(path.join(SRC, 'components/ui/')));
+if (written.length > 0) {
+  yarn('run', '-T', 'eslint', '--fix', ...written);
+  yarn('run', '-T', 'prettier', '--write', '--log-level', 'warn', ...written);
+}

@@ -56,6 +56,7 @@ Write a list of classes as `class={cn(…)}`, with `cn` from `src/lib/utils.ts`.
 
 - Add one with `ui:add carousel`, by its name on [ui.full.dev](https://ui.full.dev). Its examples go to `src/components/examples`, and `/stylebook` shows them. Don't run shadcn's `init`, which replaces the theme.
 - `ui:add` leaves the files that are already here as they are. To take a component's latest version, add `--overwrite`, which replaces any edit made to it, and read the diff.
+- One fix is made by hand: `textarea` and the input group's textarea show the text put inside them, which fulldev/ui's drop. Keep it when you refresh them.
 - One that opens or moves (a dialog, a menu, tabs) brings a script, and only the pages that use it load it.
 - The site's own components go in `src/components/`, outside `ui`.
 - Icons are Lucide's: `import X from '@lucide/astro/icons/x'`.
