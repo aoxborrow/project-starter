@@ -1,0 +1,78 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Align as ComboboxAlign, Side as ComboboxSide } from '@data-slot/combobox';
+
+import { cn } from '@/lib/utils';
+
+type Props = HTMLAttributes<'div'> & {
+  defaultValue?: string;
+  defaultOpen?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  name?: string;
+  openOnFocus?: boolean;
+  autoHighlight?: boolean;
+  side?: ComboboxSide;
+  align?: ComboboxAlign;
+  sideOffset?: number;
+  alignOffset?: number;
+  avoidCollisions?: boolean;
+  collisionPadding?: number;
+};
+
+const {
+  class: className,
+  defaultValue,
+  defaultOpen,
+  placeholder,
+  disabled,
+  required,
+  name,
+  openOnFocus,
+  autoHighlight,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  avoidCollisions,
+  collisionPadding,
+  ...props
+} = Astro.props;
+---
+
+<div
+  data-slot="combobox"
+  data-default-value={defaultValue}
+  data-default-open={defaultOpen}
+  data-placeholder={placeholder}
+  data-disabled={disabled}
+  data-required={required}
+  data-name={name}
+  data-open-on-focus={openOnFocus}
+  data-auto-highlight={autoHighlight}
+  data-side={side}
+  data-align={align}
+  data-side-offset={sideOffset}
+  data-align-offset={alignOffset}
+  data-avoid-collisions={avoidCollisions}
+  data-collision-padding={collisionPadding}
+  class={cn('group/combobox relative', className)}
+  {...props}
+>
+  <slot />
+</div>
+
+<script>
+  import { create } from '@data-slot/combobox';
+
+  const controllers: ReturnType<typeof create> = [];
+  const initialize = () => controllers.push(...create());
+  initialize();
+  document.addEventListener('astro:after-swap', initialize);
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', () => {
+    for (const controller of controllers) controller.destroy();
+    controllers.length = 0;
+  });
+</script>

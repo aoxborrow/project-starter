@@ -89,6 +89,14 @@ it('finds HTML that is not valid', async () => {
     `<!DOCTYPE html><html lang="en"><head><title>A page</title></head><body>${body}</body></html>`;
   write('index.html', page('<p>Fine</p>'));
   expect(await invalidHtml(dist)).toEqual([]);
+  // as a stock dialog and switch are written
+  write(
+    'index.html',
+    page(
+      '<div style="z-index: 1">Fine</div><button type="button" role="switch" aria-checked="false" id="on"></button><label for="on">On</label>'
+    )
+  );
+  expect(await invalidHtml(dist)).toEqual([]);
   write('index.html', page('<p><div>Not fine</div></p>'));
   expect(await invalidHtml(dist)).not.toEqual([]);
 });

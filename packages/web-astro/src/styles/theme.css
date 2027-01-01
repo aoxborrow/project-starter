@@ -1,4 +1,7 @@
-/* the theme: the palettes and the tokens. src/styles/globals.css loads it */
+/* the theme: the palettes, shadcn's variants and animations, and the tokens. src/styles/globals.css loads
+   it */
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 /* the palettes (tailwind.colors.js), as utilities and as --color-<name>-<stop> variables */
 @config '../../tailwind.config.js';

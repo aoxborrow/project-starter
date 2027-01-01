@@ -17,8 +17,10 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* the background too: the body is a @container (src/layouts/Base.astro), and a browser doesn't
+     spread the background of one to the rest of the window */
   html {
-    @apply font-sans;
+    @apply bg-background font-sans;
   }
   body {
     @apply bg-background text-foreground;

@@ -1,4 +1,6 @@
 ---
+import { cn } from '@/lib/utils';
+
 // the logo: the mark in the brand's color and the name beside it. The font size sets the size of
 // both, so a class such as text-2xl is all a use of it needs. The mark is a placeholder, and
 // public/icon.svg is the same drawing
@@ -10,10 +12,10 @@ const { class: className } = Astro.props;
 ---
 
 <span
-  class:list={[
+  class={cn(
     'inline-flex items-center gap-[0.35em] font-semibold tracking-tight text-foreground',
-    className,
-  ]}
+    className
+  )}
 >
   <svg
     viewBox="0 0 24 24"

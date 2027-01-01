@@ -37,9 +37,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-    // /stylebook runs on Preact (react in package.json is an alias of it). Without this line the dev
-    // server gives it two copies of Preact, and its stories have no height
-    optimizeDeps: { include: ['react/jsx-runtime'] },
     // the dev server sends /api to the Worker (packages/edge), so the browser stays on one origin,
     // as it does in production. API_PORT moves both of them off port 4001
     server: { proxy: { '^/api/': `http://localhost:${process.env.API_PORT || '4001'}` } },
