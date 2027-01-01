@@ -19,9 +19,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aoxborrow/stylebook@npm:0.6.1":
-  version: 0.6.1
-  resolution: "@aoxborrow/stylebook@npm:0.6.1"
+"@aoxborrow/stylebook@npm:0.6.2":
+  version: 0.6.2
+  resolution: "@aoxborrow/stylebook@npm:0.6.2"
   dependencies:
     "@vitejs/plugin-react": "npm:^6.3.1"
     culori: "npm:^4.0.2"
@@ -32,7 +32,7 @@ __metadata:
     react-dom: ">=18"
   bin:
     stylebook: dist/cli.js
-  checksum: 10c0/a3c0a9a90d79c3982ed0cb2d08f92aa04c08dc209424c323b632bbbaed1096e6fec28a1182443b29324a09f24fc5035b06367cfc7d9c917fbb8ab4d182dc091c
+  checksum: 10c0/357fc5a4303213c973a1e85ad01a0459596b4bd3651ae4f18ff34739ed632536309af4eee96479ed7651f794b2245a1d7f643215f41dd7fcd783a23c865a99f9
   languageName: node
   linkType: hard
 
@@ -2460,7 +2460,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro-react@workspace:packages/web-astro-react"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.6.1"
+    "@aoxborrow/stylebook": "npm:0.6.2"
     "@astrojs/check": "npm:^0.9.12"
     "@astrojs/react": "npm:^7.1.11"
     "@base-ui/react": "npm:^1.10.0"
@@ -2502,7 +2502,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro@workspace:packages/web-astro"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.6.1"
+    "@aoxborrow/stylebook": "npm:0.6.2"
     "@astrojs/check": "npm:^0.9.12"
     "@data-slot/accordion": "npm:^1.1.3"
     "@data-slot/alert-dialog": "npm:^1.1.3"
@@ -2547,7 +2547,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-nextjs@workspace:packages/web-nextjs"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.6.1"
+    "@aoxborrow/stylebook": "npm:0.6.2"
     "@base-ui/react": "npm:^1.10.0"
     "@new-project/shared": "workspace:*"
     "@next/eslint-plugin-next": "npm:^16.5.2"
