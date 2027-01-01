@@ -13,6 +13,10 @@ type Props = HTMLAttributes<'div'> & {
 };
 
 const { class: className, showCloseButton = true, style, ...props } = Astro.props;
+
+const zIndex = 'calc(var(--dialog-content-stack-index, 0) * 2 + 101)';
+const resolvedStyle =
+  typeof style === 'string' ? `z-index: ${zIndex}; ${style}` : { 'z-index': zIndex, ...style };
 ---
 
 <DialogPortal>
@@ -24,7 +28,7 @@ const { class: className, showCloseButton = true, style, ...props } = Astro.prop
       'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-1/2 gap-6 rounded-xl bg-popover p-6 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-md data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
       className
     )}
-    style={`z-index: calc(var(--dialog-content-stack-index, 0) * 2 + 101);${style ? ` ${style}` : ''}`}
+    style={resolvedStyle}
     {...props}
   >
     {showCloseButton && (
