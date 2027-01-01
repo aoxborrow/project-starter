@@ -40,7 +40,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     // the dev server sends /api to the Worker (packages/edge), so the browser stays on one origin,
-    // as it does in production
-    server: { proxy: { '^/api/': 'http://localhost:4001' } },
+    // as it does in production. API_PORT moves both of them off port 4001
+    server: { proxy: { '^/api/': `http://localhost:${process.env.API_PORT || '4001'}` } },
   },
 });
