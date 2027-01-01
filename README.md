@@ -9,7 +9,7 @@ The new-project monorepo. `AGENTS.md` and `CLAUDE.md` are symlinks to this file.
 Yarn 4 workspaces under `packages/*`, scope `@new-project/*`:
 
 - **`packages/web`**: the site. Read [its README](packages/web/README.md) before you change it: the rules for the UI, the theme and the components are there.
-- **`packages/backend`** or **`packages/edge`**: the API, described in its README. A site has one of the two: a Hono server, or a Cloudflare Worker that serves the built pages as well.
+- **The API**, in a package of its own, described in its README.
 - **`packages/shared`**: the Zod schemas and types both sides use. It must stay browser-safe and framework-free.
 
 `web` and the API may import `shared`. `web` reaches the API only over HTTP, and `shared` imports neither. `yarn lint:boundaries` enforces this (`eslint.config.boundaries.mjs`).
@@ -31,7 +31,7 @@ The site runs on http://localhost:4000 and the API on http://localhost:4001. Loc
 
 Run from the repo root. Use `yarn workspace @new-project/<package> <script>` to target one package.
 
-- `yarn dev`: site and API together (`yarn dev:web` for the site alone, `yarn dev:backend` or `yarn dev:edge` for the API). When either command exits, both stop. An API that crashes doesn't exit: it waits for a change to its files and starts again
+- `yarn dev`: site and API together (`yarn dev:web` for the site alone, `yarn dev:<package>` with its package's name for the API). When either command exits, both stop. An API that crashes doesn't exit: it waits for a change to its files and starts again
 - `yarn build`: build the site and check its pages
 - `yarn lint`: boundaries, types, eslint and prettier
 - `yarn lint:fix`: fix what eslint and prettier can
@@ -61,7 +61,7 @@ The limits are there to start a conversation, not to be fought. When you hit one
 
 ## Conventions
 
-- Import with the `@/` alias, never `../`. It points at `src`, or at the package root in a Next.js `web`
+- Import with the `@/` alias, never `../`. It points at `src`, or at the package root where there is no `src`
 - Put any shape that crosses the HTTP boundary in `shared` as a Zod schema
 - Name tests `*.test.ts` or `*.test.tsx`
 - Prettier leaves Markdown and `docs/` alone

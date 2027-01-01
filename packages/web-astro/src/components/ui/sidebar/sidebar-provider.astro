@@ -14,14 +14,15 @@ type Props = HTMLAttributes<'div'> & {
 
 const { class: className, style, defaultOpen = true, open, ...props } = Astro.props;
 
-const resolvedStyle = [
-  `--sidebar-width: ${SIDEBAR_WIDTH}`,
-  `--sidebar-width-mobile: ${SIDEBAR_WIDTH_MOBILE}`,
-  `--sidebar-width-icon: ${SIDEBAR_WIDTH_ICON}`,
-  typeof style === 'string' ? style : undefined,
-]
-  .filter(Boolean)
-  .join('; ');
+const resolvedStyle =
+  typeof style === 'string'
+    ? `--sidebar-width: ${SIDEBAR_WIDTH}; --sidebar-width-mobile: ${SIDEBAR_WIDTH_MOBILE}; --sidebar-width-icon: ${SIDEBAR_WIDTH_ICON}; ${style}`
+    : {
+        '--sidebar-width': SIDEBAR_WIDTH,
+        '--sidebar-width-mobile': SIDEBAR_WIDTH_MOBILE,
+        '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
+        ...style,
+      };
 ---
 
 <div
@@ -138,6 +139,14 @@ const resolvedStyle = [
         document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
       window.__fulldevSyncSidebarProvider?.(provider, open);
     };
+
+    // The sheet is for a narrow window: close it when the window gets wider
+    window.matchMedia('(min-width: 768px)').addEventListener('change', event => {
+      if (!event.matches) return;
+      document.querySelectorAll("[data-sidebar='sheet']").forEach(sheet => {
+        sheet.dispatchEvent(new CustomEvent('dialog:set', { detail: { open: false } }));
+      });
+    });
 
     document.addEventListener('dialog:change', event => {
       const root = event.target;
