@@ -4,7 +4,7 @@ Astro, built to plain files, with Tailwind, React and shadcn on Base UI. So far 
 
 - `src/pages` holds the pages: `src/pages/about.astro` is `/about`. Each one puts its content in `src/layouts/Base.astro`, which has the `<head>`.
 - A React component in a page is plain HTML until it has a `client:` directive: `<ApiStatus client:load />`. Then the page loads React and the component's own code. A page with no such component loads no React.
-- `/api/*` is the Worker's, in `packages/edge`, which also serves the built pages. In dev, `astro.config.ts` forwards it to port 4001.
+- `/api/*` is the Worker's, in `packages/edge`, which also serves the built pages. In dev, `astro.config.ts` forwards it to port 4001, or to `API_PORT`.
 - `src/indexing.ts` holds `ALLOW_INDEXING`, the one switch for search engines. While it is `false`, a meta tag on every page and an `X-Robots-Tag` header on every page and file say `noindex`, and `yarn lighthouse` skips the one audit that fails for it.
 - `headers.ts` holds the headers of the pages and files. The build writes them to `dist/_headers`, which Cloudflare reads.
 - `public/robots.txt` allows crawling even while the site is hidden, since a crawler it blocked would never see the `noindex`. It names no sitemap: there is none yet.
@@ -17,11 +17,19 @@ There is no 404 page: the Worker answers an unknown address with a line of text.
 
 Run from the repo root.
 
-- `yarn workspace @new-project/web-astro-react dev`: the site without the API
+- `yarn workspace @new-project/web-astro-react dev`: the site without the API. `--port 4200` picks its port
 - `yarn workspace @new-project/web-astro-react page-weight`: weigh the pages of the last build again
 - `yarn workspace @new-project/web-astro-react check-pages`: check the links and the HTML of the last build again
 - `yarn workspace @new-project/web-astro-react ui:add <name>`: add a shadcn component to `src/components/ui`
 - `yarn workspace @new-project/web-astro-react ui:style`: rebuild the shadcn components after changing a style rule
+
+**When another project has port 4001**, set `API_PORT` in the shell. Both the API and the site's dev server read it, and nothing else does: a build and the deployed Worker ignore it. A `.env` file can't set it.
+
+```bash
+API_PORT=4201 yarn dev
+```
+
+To run the two in terminals of their own, set it in both.
 
 ## UI
 

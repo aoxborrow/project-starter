@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "mkdir -p .wrangler/no-pages && wrangler dev --port 4001 --assets .wrangler/no-pages",
+    "dev": "mkdir -p .wrangler/no-pages && wrangler dev --port ${API_PORT:-4001} --assets .wrangler/no-pages",
     "start": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "yarn run -T eslint --max-warnings 0 .",

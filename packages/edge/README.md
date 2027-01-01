@@ -11,7 +11,7 @@ An address with no file runs the Worker too, for a plain 404. Those requests cou
 
 Run from the repo root.
 
-- `yarn dev:edge`: the API alone, on http://localhost:4001. It serves no pages
+- `yarn dev:edge`: the API alone, on http://localhost:4001, or on `API_PORT`. It serves no pages
 - `yarn build && yarn workspace @new-project/edge start`: the built site as Cloudflare serves it, on http://localhost:8787
 - `yarn deploy`: build the site and deploy it
 
