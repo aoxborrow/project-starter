@@ -66,6 +66,7 @@ In an `.astro` file, write a list of classes as `class={cn(…)}`. The first rul
 - Only `astro dev` serves it, and a build has none of it. Its classes are in `src/stylebook/stylebook.css`. Nothing outside `src/stylebook` imports from it.
 - A pattern is a file named `<Name>.pattern.tsx` under `src/stylebook/patterns`, whose default export is the component. It shows up by itself.
 - A component's stories go beside it as `<Component>.stories.tsx`, in Storybook's format, and show up under Components, in the category its title names (`Content/Logo`). `src/components/Logo.stories.tsx` is the one to copy. Storybook isn't installed: a stories file takes its `Meta` and `StoryObj` types from `@aoxborrow/stylebook/csf`.
+- An `.astro` component's stories go in `<Component>.stories.ts`. They import the component from its `.astro` file, with its props as `args` and the HTML inside it as `slot`, and have no `render`.
 - The stock components' stories come from the package, so there are none in `src/components/ui`. `stylebook.test.ts` fails a stock component without stories, and a component with stories that the site doesn't use.
 
 ### Change the look

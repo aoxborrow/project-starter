@@ -50,6 +50,7 @@ const COPIES: [from: string, to: string, files: string[]][] = [
       'scripts/check-pages.ts',
       'scripts/lighthouse.ts',
       'scripts/page-weight.ts',
+      'src/env.d.ts',
       'src/layouts',
     ],
   ],

@@ -19,9 +19,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aoxborrow/stylebook@npm:0.4.0":
-  version: 0.4.0
-  resolution: "@aoxborrow/stylebook@npm:0.4.0"
+"@aoxborrow/stylebook@npm:0.5.0":
+  version: 0.5.0
+  resolution: "@aoxborrow/stylebook@npm:0.5.0"
   dependencies:
     "@vitejs/plugin-react": "npm:^6.3.1"
     culori: "npm:^4.0.2"
@@ -32,7 +32,7 @@ __metadata:
     react-dom: ">=18"
   bin:
     stylebook: dist/cli.js
-  checksum: 10c0/69f5d1840647adef7dd0337baf1221c35dedf6e58223ec328b6b31864fd5535b9dd540ba8f9fe1805eac747045c0df3b1c91a90813abdd87aee8b5fde6d3108f
+  checksum: 10c0/4f632e87644671094370aa0de895b409f5b942a84f4dc0364e5a18bae98704a957965e4b1156bff2a325c1c83c59625d60a9939a9bd38a01da9e072064682bb9
   languageName: node
   linkType: hard
 
@@ -2309,7 +2309,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro-react@workspace:packages/web-astro-react"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.4.0"
+    "@aoxborrow/stylebook": "npm:0.5.0"
     "@astrojs/check": "npm:^0.9.12"
     "@astrojs/react": "npm:^7.1.11"
     "@base-ui/react": "npm:^1.10.0"
@@ -2351,6 +2351,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro@workspace:packages/web-astro"
   dependencies:
+    "@aoxborrow/stylebook": "npm:0.5.0"
     "@astrojs/check": "npm:^0.9.12"
     "@new-project/shared": "workspace:*"
     "@tailwindcss/vite": "npm:^4.3.5"
@@ -2361,7 +2362,10 @@ __metadata:
     eslint-plugin-astro: "npm:^3.2.3"
     html-validate: "npm:^11.30.0"
     lighthouse: "npm:^13.9.1"
+    preact: "npm:^11.3.0"
     prettier-plugin-astro: "npm:^1.1.2"
+    react: "npm:@preact/compat@^18.3.2"
+    react-dom: "npm:@preact/compat@^18.3.2"
     tailwindcss: "npm:^4.3.5"
   languageName: unknown
   linkType: soft
@@ -2370,7 +2374,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-nextjs@workspace:packages/web-nextjs"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.4.0"
+    "@aoxborrow/stylebook": "npm:0.5.0"
     "@base-ui/react": "npm:^1.10.0"
     "@new-project/shared": "workspace:*"
     "@next/eslint-plugin-next": "npm:^16.5.2"
@@ -7875,6 +7879,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"preact@npm:^11.3.0":
+  version: 11.3.0
+  resolution: "preact@npm:11.3.0"
+  peerDependencies:
+    preact-render-to-string: ">=6.7.0"
+  peerDependenciesMeta:
+    preact-render-to-string:
+      optional: true
+  checksum: 10c0/f10f6bdfa3323a10600567eb136927a3f21257b25dac32b37ba4f41d0d60eb7df862581b344ca49b542db31786c677bcd1aadaaaed63238fbd2c83886821e4a0
+  languageName: node
+  linkType: hard
+
 "prelude-ls@npm:^1.2.1":
   version: 1.2.1
   resolution: "prelude-ls@npm:1.2.1"
@@ -8061,6 +8077,15 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10c0/a199be839296edd7e3a95f6e364a8f51679d2ce7a3e4fdf04776cb9bd95c94fa5111b8058010c84c8fc0e33a96c766714ba572b1774413fb109d58974c05a62a
+  languageName: node
+  linkType: hard
+
+"react-dom@npm:@preact/compat@^18.3.2, react@npm:@preact/compat@^18.3.2":
+  version: 18.3.2
+  resolution: "@preact/compat@npm:18.3.2"
+  peerDependencies:
+    preact: "*"
+  checksum: 10c0/2e8a5d849b921cb6ff86207110411530ee3c9ad978f923702085de3539a562e3cb52fe03844908c1c2c8fc27cdf6b36778de213d2596de4089ee01e0845a9555
   languageName: node
   linkType: hard
 

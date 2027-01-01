@@ -8,7 +8,7 @@
 /* /stylebook and the components' stories, which only `astro dev` serves: their classes are in
    src/stylebook/stylebook.css, so one that only they use ships in no build */
 @source not '../stylebook/**/*.{md,ts,tsx}';
-@source not '../components/**/*.stories.tsx';
+@source not '../components/**/*.stories.{ts,tsx}';
 /* the lint rules and the tests, whose class names no page renders */
 @source not '../../eslint';
 @source not '../../**/*.test.{ts,tsx}';

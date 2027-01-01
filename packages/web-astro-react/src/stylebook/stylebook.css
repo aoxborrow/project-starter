@@ -11,4 +11,4 @@
 
 /* a glob, as globals.css has one: Tailwind doesn't take back a folder that is left out by name */
 @source './patterns/**/*.tsx';
-@source '../components/**/*.stories.tsx';
+@source '../components/**/*.stories.{ts,tsx}';
