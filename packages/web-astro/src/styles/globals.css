@@ -4,6 +4,9 @@
 /* the scripts and the tests, whose class names no page renders */
 @source not '../../scripts';
 @source not '../../**/*.test.ts';
+/* the components' stories, which only /stylebook shows: src/stylebook/stylebook.css has their
+   classes, so one that only they use ships in no build */
+@source not '../components/**/*.stories.ts';
 
 @layer base {
   * {

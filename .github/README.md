@@ -5,8 +5,8 @@ A starting point for a new site: Yarn workspaces, TypeScript, ESLint, Prettier, 
 | Flavor | What it is |
 | --- | --- |
 | `nextjs` | Next.js with Tailwind, shadcn and a [stylebook](https://github.com/aoxborrow/stylebook), and a Hono backend. For an app: pages made per request, accounts, a database |
-| `astro` | Astro with Tailwind, and a Cloudflare Worker for the API. For a site of plain pages: it is all static files, with no React and next to no JavaScript |
-| `astro-react` | The same, plus React, the shadcn components and the stylebook. For a static site with some interactive parts: only a page that has one loads React |
+| `astro` | Astro with Tailwind and the stylebook, and a Cloudflare Worker for the API. For a site of plain pages: it is all static files, with no React and next to no JavaScript |
+| `astro-react` | The same, plus React and the shadcn components. For a static site with some interactive parts: only a page that has one loads React |
 
 ## Use it
 

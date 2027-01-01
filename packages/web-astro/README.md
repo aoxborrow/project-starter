@@ -40,12 +40,21 @@ To run the two in terminals of their own, set it in both.
 - `ui-50` to `ui-950`: the gray scale in a form that follows the theme. `gray-*` stays fixed, for what is dark in both.
 - `primary-*` shifts one stop lighter in dark mode. `brand-*` and `denim-*` don't.
 
-There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light.
+There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light; `/stylebook` has one.
+
+**Stylebook.** http://localhost:4000/stylebook shows the theme and the components' stories: the type, the palettes and tokens, and the theme's radii, shadows and spacing. Its panel switches between light and dark.
+
+- It is [`@aoxborrow/stylebook`](https://github.com/aoxborrow/stylebook), added in `astro.config.ts`. `stylebook.config.ts` says what it shows. The package's README documents both.
+- Only `astro dev` serves it, and a build has none of it. The classes only stories use are in `src/stylebook/stylebook.css`.
+- It is written for React and runs on Preact here: `react` and `react-dom` in `package.json` are aliases of `@preact/compat`, and dev dependencies like `preact` itself. They are for the stylebook alone, so no page imports them.
+- A component's stories go beside it as `<Component>.stories.ts`, and show up under Components, in the category their title names (`Content/Logo`). `src/components/Logo.stories.ts` is the one to copy: `args` are the component's props, and `slot` is the HTML inside it.
 
 ### Change the look
 
 - **Brand color:** the `brand` line in `tailwind.colors.js`. Point it at one of Tailwind's palettes (`twColors.blue`), or write your own as `denim` is written: 50, 950 and only the stops you care about in between. The rest are filled in.
 - **Gray scale:** the `gray` line in the same file.
 - **Corners:** `--radius` in `src/styles/theme.css`.
-- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`.
+- **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`. `/stylebook` loads the font by itself, in `src/stylebook/stylebook.css`, so change it there too.
 - **Favicon:** `public/icon.svg` can't read the theme, so put the new color's hex code in it.
+
+Then look at `/stylebook` in light and dark.

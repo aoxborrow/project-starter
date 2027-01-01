@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import stylebook from '@aoxborrow/stylebook/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { headersFile } from './headers';
@@ -24,6 +25,8 @@ export default defineConfig({
     },
   ],
   integrations: [
+    // the design system, at /stylebook under `astro dev`. A build has none of it
+    stylebook(),
     {
       name: 'headers',
       hooks: {
@@ -34,6 +37,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // /stylebook runs on Preact (react in package.json is an alias of it). Without this line the dev
+    // server gives it two copies of Preact, and its stories have no height
+    optimizeDeps: { include: ['react/jsx-runtime'] },
     // the dev server sends /api to the Worker (packages/edge), so the browser stays on one origin,
     // as it does in production. API_PORT moves both of them off port 4001
     server: { proxy: { '^/api/': `http://localhost:${process.env.API_PORT || '4001'}` } },
