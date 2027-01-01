@@ -1,8 +1,8 @@
 # The site
 
-Astro, built to plain files, with Tailwind. It has no React, and a page has no JavaScript unless something on it has a `<script>`. So far it is a hello-world page that shows whether the API is up.
+Astro, built to plain files, with Tailwind and the components of [fulldev/ui](https://ui.full.dev), which are shadcn's as `.astro` files. It has no React, and a page has no JavaScript unless something on it has a `<script>`. So far it is a hello-world page that shows whether the API is up.
 
-- `src/pages` holds the pages: `src/pages/about.astro` is `/about`. Each one puts its content in `src/layouts/Base.astro`, which has the `<head>`.
+- `src/pages` holds the pages: `src/pages/about.astro` is `/about`. Each one puts its content in `src/layouts/Base.astro`, which has the `<head>`. Its `<body>` is a `@container`, which fulldev/ui's classes such as `@2xl:` measure.
 - `/api/*` is the Worker's, in `packages/edge`, which also serves the built pages. In dev, `astro.config.ts` forwards it to port 4001, or to `API_PORT`.
 - `src/indexing.ts` holds `ALLOW_INDEXING`, the one switch for search engines. While it is `false`, a meta tag on every page and an `X-Robots-Tag` header on every page and file say `noindex`, and `yarn lighthouse` skips the one audit that fails for it.
 - `headers.ts` holds the headers of the pages and files. The build writes them to `dist/_headers`, which Cloudflare reads.
@@ -19,6 +19,7 @@ Run from the repo root.
 - `yarn workspace @new-project/web-astro dev`: the site without the API. `--port 4200` picks its port
 - `yarn workspace @new-project/web-astro page-weight`: weigh the pages of the last build again
 - `yarn workspace @new-project/web-astro check-pages`: check the links and the HTML of the last build again
+- `yarn workspace @new-project/web-astro ui:add <name>`: add a fulldev/ui component to `src/components/ui`, and its examples
 
 **When another project has port 4001**, set `API_PORT` in the shell. Both the API and the site's dev server read it, and nothing else does: a build and the deployed Worker ignore it. A `.env` file can't set it.
 
@@ -29,6 +30,8 @@ API_PORT=4201 yarn dev
 To run the two in terminals of their own, set it in both.
 
 ## UI
+
+The components and the theme are stock, at this site's colors. Change the tokens before changing a component.
 
 **Scripts.** A `<script>` in a component is bundled for the browser. Import only types from `shared` in one: a schema brings Zod with it.
 
@@ -42,17 +45,36 @@ To run the two in terminals of their own, set it in both.
 
 There is a light and a dark theme: `.dark` on `<html>` or on any element. The site has no switch yet, so it is light; `/stylebook` has one.
 
-**Stylebook.** http://localhost:4000/stylebook shows the theme and the components' stories: the type, the palettes and tokens, and the theme's radii, shadows and spacing. Its panel switches between light and dark.
+Two lint rules of the site's own keep the themes in step (`eslint/`). The examples are exempt from lint.
+
+- `site/theme-colors`: a raw `gray-*` or `*-white` color class fails, since it stays the same in dark. Use a token or a `ui-*` step, give it a `dark:` color for the same utility, or add `dark:same` when it is meant to stay as it is. `text-white` passes.
+- `site/dark-colors`: a class under `dark:` may only set a color. The two themes differ in shades and never in structure, so `dark:border-2`, `dark:hidden` and `dark:opacity-50` fail.
+
+Write a list of classes as `class={cn(…)}`, with `cn` from `src/lib/utils.ts`. The first rule doesn't read `class:list`.
+
+**UI components.** The fulldev/ui components are in `src/components/ui`, a folder each. Build from them before writing anything new: `import { Button } from '@/components/ui/button'`.
+
+- Add one with `ui:add carousel`, by its name on [ui.full.dev](https://ui.full.dev). Its examples go to `src/components/examples`, and `/stylebook` shows them. Don't run shadcn's `init`, which replaces the theme.
+- `ui:add` leaves the files that are already here as they are. To take a component's latest version, add `--overwrite`, which replaces any edit made to it, and read the diff.
+- One fix is made by hand: `textarea` and the input group's textarea show the text put inside them, which fulldev/ui's drop. Keep it when you refresh them.
+- One that opens or moves (a dialog, a menu, tabs) brings a script, and only the pages that use it load it.
+- The site's own components go in `src/components/`, outside `ui`.
+- Icons are Lucide's: `import X from '@lucide/astro/icons/x'`.
+- An element that only looks like a button or a badge takes the component's classes through `cn()`: `cn(buttonVariants({ variant: 'outline' }), 'w-full')`. Lint refuses the bare call.
+
+**Stylebook.** http://localhost:4000/stylebook shows the theme and the components: every component's stories, the type, the palettes and tokens, and the theme's radii, shadows and spacing. Its panel switches between light and dark.
 
 - It is [`@aoxborrow/stylebook`](https://github.com/aoxborrow/stylebook), added in `astro.config.ts`. `stylebook.config.ts` says what it shows. The package's README documents both.
-- Only `astro dev` serves it, and a build has none of it. The classes only stories use are in `src/stylebook/stylebook.css`.
+- Only `astro dev` serves it, and a build has none of it. The classes only stories and examples use are in `src/stylebook/stylebook.css`.
 - It is written for React and runs on Preact here: `react` and `react-dom` in `package.json` are aliases of `@preact/compat`, and dev dependencies like `preact` itself. They are for the stylebook alone, so no page imports them.
 - A component's stories go beside it as `<Component>.stories.ts`, and show up under Components, in the category their title names (`Content/Logo`). `src/components/Logo.stories.ts` is the one to copy: `args` are the component's props, and `slot` is the HTML inside it.
+- A fulldev/ui component's stories are its examples: each file in `src/components/examples/<name>` is one. They are kept as the CLI wrote them. No page imports one, since the site's CSS leaves out their classes.
+- `stylebook.test.ts` fails a component in `src/components/ui` without examples or stories, and a component with stories that the site doesn't use.
 
 ### Change the look
 
 - **Brand color:** the `brand` line in `tailwind.colors.js`. Point it at one of Tailwind's palettes (`twColors.blue`), or write your own as `denim` is written: 50, 950 and only the stops you care about in between. The rest are filled in.
-- **Gray scale:** the `gray` line in the same file.
+- **Gray scale:** the `gray` line in the same file, and `baseColor` in `components.json` to match.
 - **Corners:** `--radius` in `src/styles/theme.css`.
 - **Font:** `fonts` in `astro.config.ts`. Keep its variable named `--font-sans`. `/stylebook` loads the font by itself, in `src/stylebook/stylebook.css`, so change it there too.
 - **Favicon:** `public/icon.svg` can't read the theme, so put the new color's hex code in it.

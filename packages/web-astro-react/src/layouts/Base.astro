@@ -22,7 +22,7 @@ const { title, description = 'The new-project site.' } = Astro.props;
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-sans" preload />
   </head>
-  <body class="flex min-h-full flex-col antialiased">
+  <body class="@container flex min-h-full flex-col antialiased">
     <slot />
   </body>
 </html>

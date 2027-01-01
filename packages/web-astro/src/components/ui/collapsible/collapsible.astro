@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { cn } from '@/lib/utils';
+
+type Props = HTMLAttributes<'div'> & {
+  // "li" makes a list item the collapsible, such as a sidebar menu item.
+  as?: 'div' | 'li';
+  defaultOpen?: boolean;
+  hiddenUntilFound?: boolean;
+  closeOnEscape?: boolean;
+  closeOnClickOutside?: boolean;
+};
+
+const {
+  as: Tag = 'div',
+  class: className,
+  defaultOpen,
+  hiddenUntilFound,
+  closeOnEscape,
+  closeOnClickOutside,
+  ...props
+} = Astro.props;
+---
+
+<Tag
+  data-slot="collapsible"
+  data-default-open={defaultOpen}
+  data-hidden-until-found={hiddenUntilFound}
+  data-close-on-escape={closeOnEscape}
+  data-close-on-click-outside={closeOnClickOutside}
+  class={cn(className)}
+  {...props}
+>
+  <slot />
+</Tag>
+
+<script>
+  import { create } from '@data-slot/collapsible';
+
+  const controllers: ReturnType<typeof create> = [];
+  const initialize = () => controllers.push(...create());
+  initialize();
+  document.addEventListener('astro:after-swap', initialize);
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', () => {
+    for (const controller of controllers) controller.destroy();
+    controllers.length = 0;
+  });
+</script>

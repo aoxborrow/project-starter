@@ -42,6 +42,7 @@ const COPIES: [from: string, to: string, files: string[]][] = [
     'web-astro',
     'web-astro-react',
     [
+      'eslint',
       'headers.test.ts',
       'headers.ts',
       'prettier.config.mjs',
@@ -52,6 +53,8 @@ const COPIES: [from: string, to: string, files: string[]][] = [
       'scripts/page-weight.ts',
       'src/env.d.ts',
       'src/layouts',
+      'src/lib/utils.ts',
+      'stylebook.test.ts',
     ],
   ],
 ];

@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import XIcon from '@lucide/astro/icons/x';
+
+import { cn } from '@/lib/utils';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input-group';
+
+import ComboboxTrigger from './combobox-trigger.astro';
+
+type Props = HTMLAttributes<'input'> & {
+  showTrigger?: boolean;
+  showClear?: boolean;
+  clearLabel?: string;
+};
+
+const {
+  class: className,
+  type = 'text',
+  disabled = false,
+  showTrigger = true,
+  showClear = false,
+  clearLabel = 'Clear selection',
+  ...props
+} = Astro.props;
+---
+
+<InputGroup
+  class={cn(
+    'w-auto has-[[data-slot=combobox-input]:focus-visible]:border-ring has-[[data-slot=combobox-input]:focus-visible]:ring-3 has-[[data-slot=combobox-input]:focus-visible]:ring-ring/50 has-[>[data-align=inline-end]]:*:data-[slot=combobox-input]:pe-1.5 has-[>[data-align=inline-start]]:*:data-[slot=combobox-input]:ps-1.5',
+    className
+  )}
+>
+  <InputGroupInput type={type} data-slot="combobox-input" disabled={disabled} {...props} />
+  <InputGroupAddon align="inline-end">
+    {showTrigger && (
+      <ComboboxTrigger
+        class={cn('data-pressed:bg-transparent', showClear && 'group-data-value/combobox:hidden')}
+        disabled={disabled}
+      />
+    )}
+    {showClear && (
+      <InputGroupButton
+        type="button"
+        variant="ghost"
+        size="icon-xs"
+        data-slot="combobox-clear"
+        aria-label={clearLabel}
+        class="hidden group-data-value/combobox:inline-flex"
+        disabled={disabled}
+      >
+        <XIcon class="pointer-events-none" aria-hidden="true" />
+      </InputGroupButton>
+    )}
+  </InputGroupAddon>
+  <slot />
+</InputGroup>

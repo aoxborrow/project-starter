@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+import { cn } from '@/lib/utils';
+
+type Props = Omit<HTMLAttributes<'input'>, 'type'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<input
+  type="checkbox"
+  data-slot="checkbox"
+  class={cn(
+    'peer relative flex size-4 shrink-0 appearance-none items-center justify-center rounded-[4px] border border-input shadow-xs transition-shadow outline-none group-has-focus-visible/field-label:ring-0 group-has-focus-visible/field-label:not-checked:border-input group-has-disabled/field:opacity-50 after:absolute after:-inset-x-3 after:-inset-y-2 checked:border-primary checked:bg-primary checked:[color:var(--color-primary-foreground)] checked:text-primary-foreground group-has-focus-visible/field-label:checked:border-primary indeterminate:border-primary indeterminate:bg-primary indeterminate:text-primary-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:checked:border-primary aria-invalid:indeterminate:border-primary dark:bg-input/30 dark:checked:bg-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+    className
+  )}
+  {...props}
+/>
+
+<style>
+  [data-slot='checkbox'] {
+    color: inherit;
+  }
+
+  [data-slot='checkbox']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    background-color: currentColor;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px 14px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 14px 14px;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 14px 14px;
+  }
+
+  [data-slot='checkbox']:checked,
+  [data-slot='checkbox']:indeterminate {
+    color: var(--color-primary-foreground);
+  }
+
+  [data-slot='checkbox']:checked::before {
+    opacity: 1;
+  }
+
+  [data-slot='checkbox']:indeterminate::before {
+    opacity: 1;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8h9' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8h9' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+</style>

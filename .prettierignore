@@ -13,3 +13,6 @@ docs
 
 # Stock shadcn components as the CLI wrote them
 packages/**/components/ui/.upstream
+
+# fulldev/ui's examples as the CLI wrote them
+packages/**/components/examples

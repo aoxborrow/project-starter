@@ -19,9 +19,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aoxborrow/stylebook@npm:0.5.0":
-  version: 0.5.0
-  resolution: "@aoxborrow/stylebook@npm:0.5.0"
+"@aoxborrow/stylebook@npm:0.6.0":
+  version: 0.6.0
+  resolution: "@aoxborrow/stylebook@npm:0.6.0"
   dependencies:
     "@vitejs/plugin-react": "npm:^6.3.1"
     culori: "npm:^4.0.2"
@@ -32,7 +32,7 @@ __metadata:
     react-dom: ">=18"
   bin:
     stylebook: dist/cli.js
-  checksum: 10c0/4f632e87644671094370aa0de895b409f5b942a84f4dc0364e5a18bae98704a957965e4b1156bff2a325c1c83c59625d60a9939a9bd38a01da9e072064682bb9
+  checksum: 10c0/d2508255b943afe641ec4e84482d531d72ca6fb33676be5831520e7526a9a86fb14951ab45c37b3145cb9df1feef85198c1ecf8acb7fc2fcabb8dc7f8634eebd
   languageName: node
   linkType: hard
 
@@ -1063,6 +1063,148 @@ __metadata:
   dependencies:
     "@jridgewell/trace-mapping": "npm:0.3.9"
   checksum: 10c0/05c5368c13b662ee4c122c7bfbe5dc0b613416672a829f3e78bc49a357a197e0218d6e74e7c66cfcd04e15a179acab080bd3c69658c9fbefd0e1ccd950a07fc6
+  languageName: node
+  linkType: hard
+
+"@data-slot/accordion@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/accordion@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/03f4f3a4df7c93c6e39a215db8e11f279467bc6b5e8aa31591b1d0c993f02e35eeb96e1a560f682dcd9cea8bf6855d7a2a6e278001f5f2c06e7af0c091826461
+  languageName: node
+  linkType: hard
+
+"@data-slot/alert-dialog@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/alert-dialog@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/7dfab6775223c7e1536ff869878ccdeb26859ef7d3007a5173b0eed50d0ea9d0bd8551b52e2a4d5db604c69e13cbfdebc43df2bfbcbe48cc4d25d0504b191cc7
+  languageName: node
+  linkType: hard
+
+"@data-slot/collapsible@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/collapsible@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/5779d108d7bd01f20750251f0d3cc21486e9c156442c573560b135a089c1c0a6c5e47fce08b75126a88b3297f9d7eaf1cf22f183fe60ccb89ba1b9dafcfaa41c
+  languageName: node
+  linkType: hard
+
+"@data-slot/combobox@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/combobox@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/40373febab5009acf97ba6a21a63410abde12c2811c6d6cf8c05546473cdaf627929ec767402a8675d6a5406955ebe157081f0d45c39b6c5a30f13e8a4801457
+  languageName: node
+  linkType: hard
+
+"@data-slot/core@npm:1.1.4, @data-slot/core@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/core@npm:1.1.4"
+  checksum: 10c0/9415de524abe8c00d60941077ad3d62c2afb3374adecbb488545e2842a92478e5315a7cccc9abac93e80f313811908dfaf4f7612b489455a71471d2d319d9760
+  languageName: node
+  linkType: hard
+
+"@data-slot/dialog@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/dialog@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/f6d6d6fd944f5063525e76eaa0f92ef71ac6707b6d1eb5b8ffa327915b70d16b3da9d106f7cdf6ac1cf9c228334c7db0b3d9b17a7f826355357523e0ef11958a
+  languageName: node
+  linkType: hard
+
+"@data-slot/dropdown-menu@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/dropdown-menu@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/8af2c657631bc889352ce29ae659d2e4919b8705de1cc0e1efb5c95bfc0f3535e3bdb56808d1491e51f7387810dff3dd47c37ff40e601753ebf08b5a4fb8e924
+  languageName: node
+  linkType: hard
+
+"@data-slot/popover@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/popover@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/383a9b6df8b9a871078489ac61532bfd4ec5d98e11ffa942882d9f9631e77a89953cf9433da6e8042e9cf586ff5caf3b29300b8ccff3db92bd26c76c3636261b
+  languageName: node
+  linkType: hard
+
+"@data-slot/radio-group@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/radio-group@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/42db6e71c09fb9737f3c1410ed13b63cb4d9ad825c2405bd7ce5e70bbef98053e955f324345abce43a0e8100ede1d1f1f761f1823d25dd0f969ea43809d805fe
+  languageName: node
+  linkType: hard
+
+"@data-slot/select@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/select@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/67d9622f4c1002544e21821012d788df22dc49a31a123f60b22bc2f32d31c4b21cf7d23d75e81c76d728073c8c8bb91f5cfcb2e76e81713bac51d386ed5013ae
+  languageName: node
+  linkType: hard
+
+"@data-slot/slider@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/slider@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/0adf5f0bbab4d8c65583aa162a85f287ec1613bc645d9527d3c5ea72067fe765153de5fd6848ddfbb3352168f62ec4b678640ff02a45ca5ceb37424996efd115
+  languageName: node
+  linkType: hard
+
+"@data-slot/switch@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/switch@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/ae64f1ef3a1ab3f91809ad5cd83f1fe1cb9a2f2e13a30949ef54fdb968466090208e81b8ea6b325dc81f385306e2858fd2612a1bbd2834c4a4deabf22814d3e0
+  languageName: node
+  linkType: hard
+
+"@data-slot/tabs@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/tabs@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/c500f8f7c8ff490f041547d49eb1e1d769ecabc418d400542d8a3925a52e2b92a449d1b8089070d7c8e13e43200ba140651230f363ec067c86182a2b2b57de7d
+  languageName: node
+  linkType: hard
+
+"@data-slot/toggle-group@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/toggle-group@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/3582332fa36aea60fe40ea12187544956a9f45c5bf4248c616f03f140ea8356597db5a506a554da57b7ca0ff1c77e32314f67673997de451af0fa6a29cde2194
+  languageName: node
+  linkType: hard
+
+"@data-slot/toggle@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/toggle@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/5e5b1ce2750f88082d1c15903452f79fd40eb10701dc89ab1ea2aaafb67f1516be592150770553e17a878e5906183dad0d7779097b46b2a70a03ddee9970633c
+  languageName: node
+  linkType: hard
+
+"@data-slot/tooltip@npm:^1.1.3":
+  version: 1.1.4
+  resolution: "@data-slot/tooltip@npm:1.1.4"
+  dependencies:
+    "@data-slot/core": "npm:1.1.4"
+  checksum: 10c0/12777a4b9a6badbf311d3598a2fb73f6c1723272edc6f893c60e8d5bb12327ba867026f653573bcbf22dc0686263df241d51f7c2d0331b43e83944e2215b4125
   languageName: node
   linkType: hard
 
@@ -2230,6 +2372,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lucide/astro@npm:^1.91.0":
+  version: 1.97.0
+  resolution: "@lucide/astro@npm:1.97.0"
+  peerDependencies:
+    astro: ^4 || ^5 || ^6 || ^7
+  checksum: 10c0/81c3527b640f8c0d1ca5ec666f3b89ce956f0c856545330662ddf1d56ea5e27c8fb68aeae17e29c2dc571e4884f83054b47dc1412c39ba1e891d3e18c39e7865
+  languageName: node
+  linkType: hard
+
 "@modelcontextprotocol/core@npm:2.6.0":
   version: 2.6.0
   resolution: "@modelcontextprotocol/core@npm:2.6.0"
@@ -2309,7 +2460,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro-react@workspace:packages/web-astro-react"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.5.0"
+    "@aoxborrow/stylebook": "npm:0.6.0"
     "@astrojs/check": "npm:^0.9.12"
     "@astrojs/react": "npm:^7.1.11"
     "@base-ui/react": "npm:^1.10.0"
@@ -2351,22 +2502,44 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-astro@workspace:packages/web-astro"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.5.0"
+    "@aoxborrow/stylebook": "npm:0.6.0"
     "@astrojs/check": "npm:^0.9.12"
+    "@data-slot/accordion": "npm:^1.1.3"
+    "@data-slot/alert-dialog": "npm:^1.1.3"
+    "@data-slot/collapsible": "npm:^1.1.3"
+    "@data-slot/combobox": "npm:^1.1.3"
+    "@data-slot/core": "npm:^1.1.3"
+    "@data-slot/dialog": "npm:^1.1.3"
+    "@data-slot/dropdown-menu": "npm:^1.1.3"
+    "@data-slot/popover": "npm:^1.1.3"
+    "@data-slot/radio-group": "npm:^1.1.3"
+    "@data-slot/select": "npm:^1.1.3"
+    "@data-slot/slider": "npm:^1.1.3"
+    "@data-slot/switch": "npm:^1.1.3"
+    "@data-slot/tabs": "npm:^1.1.3"
+    "@data-slot/toggle": "npm:^1.1.3"
+    "@data-slot/toggle-group": "npm:^1.1.3"
+    "@data-slot/tooltip": "npm:^1.1.3"
+    "@lucide/astro": "npm:^1.91.0"
     "@new-project/shared": "workspace:*"
     "@tailwindcss/vite": "npm:^4.3.5"
     astro: "npm:^7.5.3"
     chrome-launcher: "npm:^1.2.3"
+    class-variance-authority: "npm:^0.7.1"
+    cn: "npm:^0.5.2"
     culori: "npm:^4.0.2"
     es-module-lexer: "npm:^3.0.6"
     eslint-plugin-astro: "npm:^3.2.3"
+    eslint-plugin-better-tailwindcss: "npm:^4.12.0"
     html-validate: "npm:^11.30.0"
     lighthouse: "npm:^13.9.1"
     preact: "npm:^11.3.0"
     prettier-plugin-astro: "npm:^1.1.2"
     react: "npm:@preact/compat@^18.3.2"
     react-dom: "npm:@preact/compat@^18.3.2"
+    shadcn: "npm:^4.24.1"
     tailwindcss: "npm:^4.3.5"
+    tw-animate-css: "npm:^1.5.0"
   languageName: unknown
   linkType: soft
 
@@ -2374,7 +2547,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@new-project/web-nextjs@workspace:packages/web-nextjs"
   dependencies:
-    "@aoxborrow/stylebook": "npm:0.5.0"
+    "@aoxborrow/stylebook": "npm:0.6.0"
     "@base-ui/react": "npm:^1.10.0"
     "@new-project/shared": "workspace:*"
     "@next/eslint-plugin-next": "npm:^16.5.2"

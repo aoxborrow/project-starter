@@ -38,8 +38,16 @@ export async function invalidHtml(dist: string): Promise<string[]> {
   const validator = new HtmlValidate({
     root: true,
     extends: ['html-validate:recommended', 'html-validate:document'],
-    // asked only of a file from another site
-    rules: { 'require-sri': ['error', { target: 'crossorigin' }] },
+    rules: {
+      // asked only of a file from another site
+      'require-sri': ['error', { target: 'crossorigin' }],
+      // the stock components' own markup, which is valid: these are matters of style, and the last
+      // one misses that a <label for> names a switch or a radio button
+      'no-inline-style': 'off',
+      'prefer-native-element': 'off',
+      'presentation-role-style': 'off',
+      'text-content': 'off',
+    },
   });
   const problems: string[] = [];
   for (const { route, html } of readPages(dist)) {
