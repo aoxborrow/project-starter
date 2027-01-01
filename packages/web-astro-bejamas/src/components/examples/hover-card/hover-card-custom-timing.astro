@@ -1,0 +1,13 @@
+---
+import { Button } from '@/components/ui/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+---
+
+<HoverCard delay={600} closeDelay={200} skipDelayDuration={300}>
+  <HoverCardTrigger asChild>
+    <Button variant="outline">Hover with delay</Button>
+  </HoverCardTrigger>
+  <HoverCardContent>
+    Opens after 600ms, closes after 200ms.
+  </HoverCardContent>
+</HoverCard>

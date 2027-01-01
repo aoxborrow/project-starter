@@ -1,0 +1,14 @@
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+---
+
+<Tabs defaultValue="overview">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+    <TabsTrigger value="reports">Reports</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview" animation="direction">Direction-aware overview.</TabsContent>
+  <TabsContent value="analytics" animation="direction">Direction-aware analytics.</TabsContent>
+  <TabsContent value="reports" animation="direction">Direction-aware reports.</TabsContent>
+</Tabs>

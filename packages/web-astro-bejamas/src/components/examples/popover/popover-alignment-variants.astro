@@ -1,0 +1,24 @@
+---
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+---
+
+<div class="flex gap-8">
+  <Popover>
+    <PopoverTrigger variant="outline">Start</PopoverTrigger>
+    <PopoverContent side="bottom" align="start">
+      <p>Start-aligned content</p>
+    </PopoverContent>
+  </Popover>
+  <Popover>
+    <PopoverTrigger variant="outline">Center</PopoverTrigger>
+    <PopoverContent side="bottom" align="center">
+      <p>Center-aligned content</p>
+    </PopoverContent>
+  </Popover>
+  <Popover>
+    <PopoverTrigger variant="outline">End</PopoverTrigger>
+    <PopoverContent side="bottom" align="end">
+      <p>End-aligned content</p>
+    </PopoverContent>
+  </Popover>
+</div>

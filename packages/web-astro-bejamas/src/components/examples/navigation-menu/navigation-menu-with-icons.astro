@@ -1,0 +1,38 @@
+---
+import { ChartBarIcon, ShieldIcon, ZapIcon } from '@lucide/astro';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+---
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem value="features">
+      <NavigationMenuTrigger>Features</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <div class="grid gap-2 w-[320px] p-2">
+          <NavigationMenuLink href="#" class="flex-row items-start gap-4">
+            <ChartBarIcon class="size-5 mt-1 text-muted-foreground" />
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Analytics</div>
+              <div class="line-clamp-2 text-muted-foreground">Track your metrics</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#" class="flex-row items-start gap-4">
+            <ZapIcon class="size-5 mt-1 text-muted-foreground" />
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Automation</div>
+              <div class="line-clamp-2 text-muted-foreground">Streamline workflows</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#" class="flex-row items-start gap-4">
+            <ShieldIcon class="size-5 mt-1 text-muted-foreground" />
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Security</div>
+              <div class="line-clamp-2 text-muted-foreground">Enterprise-grade protection</div>
+            </div>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuIndicator />
+  </NavigationMenuList>
+</NavigationMenu>

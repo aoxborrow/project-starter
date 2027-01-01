@@ -1,0 +1,59 @@
+---
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+---
+
+<div class="flex flex-col gap-4 items-center py-8">
+  <div class="flex gap-4">
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Top Start</Button>
+      </TooltipTrigger>
+      <TooltipContent side="top" align="start">
+        <p>Aligned to start</p>
+      </TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Top Center</Button>
+      </TooltipTrigger>
+      <TooltipContent side="top" align="center">
+        <p>Aligned to center</p>
+      </TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Top End</Button>
+      </TooltipTrigger>
+      <TooltipContent side="top" align="end">
+        <p>Aligned to end</p>
+      </TooltipContent>
+    </Tooltip>
+  </div>
+  <div class="flex gap-4">
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Bottom Start</Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" align="start">
+        <p>Aligned to start</p>
+      </TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Bottom Center</Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" align="center">
+        <p>Aligned to center</p>
+      </TooltipContent>
+    </Tooltip>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Bottom End</Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" align="end">
+        <p>Aligned to end</p>
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</div>

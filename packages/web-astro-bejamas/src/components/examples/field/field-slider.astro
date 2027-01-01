@@ -1,0 +1,19 @@
+---
+import { Field, FieldDescription, FieldTitle } from '@/components/ui/field';
+import { Slider } from '@/components/ui/slider';
+---
+
+<Field class="w-full max-w-xs">
+  <FieldTitle>Price Range</FieldTitle>
+  <FieldDescription>
+    Set your budget range between $200 and $800.
+  </FieldDescription>
+  <Slider
+    defaultValue={[200, 800]}
+    max={1000}
+    min={0}
+    step={10}
+    class="mt-2 w-full"
+    aria-label="Price Range"
+  />
+</Field>

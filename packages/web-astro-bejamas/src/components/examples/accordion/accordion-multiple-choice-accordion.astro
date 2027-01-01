@@ -1,0 +1,30 @@
+---
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+---
+
+<Accordion class="w-full max-w-[420px] self-start" multiple defaultValue={["accordion-item-1"]}>
+  <AccordionItem value="accordion-item-1">
+    <AccordionTrigger>
+      Is it accessible?
+    </AccordionTrigger>
+    <AccordionContent>
+      Yes. It adheres to WAI-ARIA design patterns.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="accordion-item-2">
+    <AccordionTrigger>
+      Can I customize the icon?
+    </AccordionTrigger>
+    <AccordionContent>
+      Yes you can.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="accordion-item-3">
+    <AccordionTrigger>
+      Can I customize the icon?
+    </AccordionTrigger>
+    <AccordionContent>
+      Yes you can.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>

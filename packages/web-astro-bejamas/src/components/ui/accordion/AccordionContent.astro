@@ -1,0 +1,30 @@
+---
+import { cn } from '@/lib/utils';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  class?: string;
+}
+
+const { class: className = '', ...rest } = Astro.props as Props;
+
+// The panel is hidden while closed. The keyframes in bejamas/tailwind.css grow
+// its margin, vertical padding and border with its height, so they do not make
+// the item jump. A border needs @data-slot/accordion 1.1.4 or later.
+---
+
+<div
+  {...rest}
+  data-slot="accordion-content"
+  hidden
+  class="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+>
+  <div
+    class={cn(
+      'h-(--accordion-panel-height) pt-0 pb-4 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+      className
+    )}
+  >
+    <slot />
+  </div>
+</div>

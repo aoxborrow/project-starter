@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/utils';
+
+interface Props extends HTMLAttributes<'li'> {
+  class?: string;
+}
+
+const { class: className = '', ...rest } = Astro.props as Props;
+---
+
+<li
+  role="presentation"
+  {...rest}
+  data-slot="navigation-menu-indicator"
+  class={cn(
+    'ease pointer-events-none absolute top-0 left-0 -z-1 rounded-md opacity-0 transition-[translate,width,height,opacity] duration-150 data-instant:transition-none data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:opacity-100 data-[state=visible]:fade-in',
+    'translate-x-(--indicator-left,0px) translate-y-(--indicator-top,0px)',
+    'h-(--indicator-height,0) w-(--indicator-width,0)',
+    className
+  )}
+>
+  <div class="absolute inset-0 rounded-[inherit] bg-muted/60 ring-1 ring-border/40"></div>
+  <div class="absolute top-full left-1/2 hidden size-2 -translate-x-1/2 translate-y-[-40%] rotate-45 rounded-tl-sm bg-border shadow-md"></div>
+</li>

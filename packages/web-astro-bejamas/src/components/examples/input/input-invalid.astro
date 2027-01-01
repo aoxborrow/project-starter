@@ -1,0 +1,16 @@
+---
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+---
+
+<Field data-invalid="true" class="w-full max-w-sm">
+  <FieldLabel for="email-invalid">Email</FieldLabel>
+  <Input
+    id="email-invalid"
+    type="email"
+    value="hello@"
+    aria-invalid="true"
+    aria-describedby="email-invalid-error"
+  />
+  <FieldError id="email-invalid-error">Enter a valid email address.</FieldError>
+</Field>

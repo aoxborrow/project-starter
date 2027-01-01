@@ -1,0 +1,15 @@
+---
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Textarea } from '@/components/ui/textarea';
+---
+
+<Field data-invalid="true" class="w-full max-w-sm">
+  <FieldLabel for="message-invalid">Message</FieldLabel>
+  <Textarea
+    id="message-invalid"
+    placeholder="Type your message here..."
+    aria-invalid="true"
+    aria-describedby="message-invalid-error"
+  />
+  <FieldError id="message-invalid-error">Message is required.</FieldError>
+</Field>

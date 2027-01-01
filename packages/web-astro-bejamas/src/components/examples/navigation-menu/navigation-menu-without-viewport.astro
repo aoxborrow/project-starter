@@ -1,0 +1,17 @@
+---
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+---
+
+<NavigationMenu viewport={false}>
+  <NavigationMenuList>
+    <NavigationMenuItem value="menu">
+      <NavigationMenuTrigger>Menu</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <div class="w-[200px]">
+          <NavigationMenuLink href="#">Option One</NavigationMenuLink>
+          <NavigationMenuLink href="#">Option Two</NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>

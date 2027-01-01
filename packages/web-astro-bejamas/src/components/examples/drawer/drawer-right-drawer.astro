@@ -1,0 +1,16 @@
+---
+import { Button } from '@/components/ui/button';
+import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
+---
+
+<Drawer side="right">
+  <Button data-slot="drawer-trigger">Open right drawer</Button>
+  <DrawerContent>
+    <DrawerHeader><DrawerTitle>Delete workspace?</DrawerTitle><DrawerDescription>12 projects and 3,400 files will be permanently removed. This can't be undone.</DrawerDescription></DrawerHeader>
+    <DrawerBody class="space-y-2">
+      <div class="flex h-[300px] items-center justify-center rounded-lg bg-muted text-muted-foreground">Slot area</div>
+      <div class="flex h-[300px] items-center justify-center rounded-lg bg-muted text-muted-foreground">Slot area</div>
+    </DrawerBody>
+    <DrawerFooter><Button data-slot="drawer-close" size="sm">Delete workspace</Button><Button data-slot="drawer-close" variant="secondary" size="sm">Cancel</Button></DrawerFooter>
+  </DrawerContent>
+</Drawer>

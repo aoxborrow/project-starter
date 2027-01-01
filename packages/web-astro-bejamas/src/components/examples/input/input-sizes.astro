@@ -1,0 +1,23 @@
+---
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+---
+
+<div class="grid w-full max-w-sm gap-3">
+  <div class="flex items-center gap-2">
+    <Input size="sm" placeholder="Small input (h-8)" />
+    <Button size="sm" variant="outline">
+      Small
+    </Button>
+  </div>
+  <div class="flex items-center gap-2">
+    <Input placeholder="Default input (h-9)" />
+    <Button variant="outline">Default</Button>
+  </div>
+  <div class="flex items-center gap-2">
+    <Input size="lg" placeholder="Large input (h-10)" />
+    <Button size="lg" variant="outline">
+      Large
+    </Button>
+  </div>
+</div>

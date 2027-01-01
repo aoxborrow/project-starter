@@ -1,0 +1,13 @@
+---
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox';
+---
+
+<Combobox disabled class="w-[200px]">
+  <ComboboxInput placeholder="Select framework..." disabled />
+  <ComboboxContent>
+    <ComboboxList>
+      <ComboboxItem value="astro">Astro</ComboboxItem>
+      <ComboboxItem value="next">Next.js</ComboboxItem>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>

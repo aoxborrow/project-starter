@@ -1,0 +1,36 @@
+---
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+---
+
+<div class="flex flex-col items-start gap-4 sm:flex-row" >
+  <Select class="w-[180px]" size="sm">
+    <SelectTrigger>
+      <SelectValue placeholder="Small (h-8)" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+      <SelectItem value="cherry">Cherry</SelectItem>
+    </SelectContent>
+  </Select>
+  <Select class="w-[180px]" size="default">
+    <SelectTrigger>
+      <SelectValue placeholder="Default (h-9)" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+      <SelectItem value="cherry">Cherry</SelectItem>
+    </SelectContent>
+  </Select>
+  <Select class="w-[180px]" size="lg">
+    <SelectTrigger size="lg">
+      <SelectValue placeholder="Large (h-10)" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="apple">Apple</SelectItem>
+      <SelectItem value="banana">Banana</SelectItem>
+      <SelectItem value="cherry">Cherry</SelectItem>
+    </SelectContent>
+  </Select>
+</div>

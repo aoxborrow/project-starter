@@ -1,0 +1,31 @@
+---
+import { Button } from '@/components/ui/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+---
+
+<div class="flex flex-wrap items-center gap-3 py-8">
+  <HoverCard delay={10} closeDelay={80} skipDelayDuration={0}>
+    <HoverCardTrigger asChild>
+      <Button variant="outline">Left</Button>
+    </HoverCardTrigger>
+    <HoverCardContent side="left">Appears on left.</HoverCardContent>
+  </HoverCard>
+  <HoverCard delay={10} closeDelay={80} skipDelayDuration={0}>
+    <HoverCardTrigger asChild>
+      <Button variant="outline">Top</Button>
+    </HoverCardTrigger>
+    <HoverCardContent side="top">Appears on top.</HoverCardContent>
+  </HoverCard>
+  <HoverCard delay={10} closeDelay={80} skipDelayDuration={0}>
+    <HoverCardTrigger asChild>
+      <Button variant="outline">Bottom</Button>
+    </HoverCardTrigger>
+    <HoverCardContent side="bottom">Appears on bottom.</HoverCardContent>
+  </HoverCard>
+  <HoverCard delay={10} closeDelay={80} skipDelayDuration={0}>
+    <HoverCardTrigger asChild>
+      <Button variant="outline">Right</Button>
+    </HoverCardTrigger>
+    <HoverCardContent side="right">Appears on right.</HoverCardContent>
+  </HoverCard>
+</div>

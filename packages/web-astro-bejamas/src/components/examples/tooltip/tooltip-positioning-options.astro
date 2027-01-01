@@ -1,0 +1,23 @@
+---
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+---
+
+<div class="flex gap-3">
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Offset</Button>
+    </TooltipTrigger>
+    <TooltipContent sideOffset={8}>
+      <p>More distance from trigger</p>
+    </TooltipContent>
+  </Tooltip>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Align offset</Button>
+    </TooltipTrigger>
+    <TooltipContent side="bottom" align="start" alignOffset={12}>
+      <p>Shifted on alignment axis</p>
+    </TooltipContent>
+  </Tooltip>
+</div>

@@ -1,0 +1,14 @@
+---
+import { Button } from '@/components/ui/button';
+import { Toast } from '@/components/ui/toast';
+---
+
+<Toast />
+<div class="flex flex-wrap justify-center gap-2">
+  <Button data-slot="toast-trigger" data-toast-title="Event has been created" variant="outline">Default</Button>
+  <Button data-slot="toast-trigger" data-toast-title="Event has been created" data-toast-type="success" variant="outline">Success</Button>
+  <Button data-slot="toast-trigger" data-toast-title="Be at the area 10 minutes before the event time" data-toast-type="info" variant="outline">Info</Button>
+  <Button data-slot="toast-trigger" data-toast-title="Event start time cannot be earlier than 8am" data-toast-type="warning" variant="outline">Warning</Button>
+  <Button data-slot="toast-trigger" data-toast-title="Event has not been created" data-toast-type="error" variant="outline">Error</Button>
+  <Button data-slot="toast-trigger" data-toast-title="Loading events…" data-toast-type="loading" data-toast-duration="3000" variant="outline">Loading</Button>
+</div>

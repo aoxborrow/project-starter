@@ -1,0 +1,19 @@
+---
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
+---
+
+<div class="flex flex-col items-center gap-4">
+  <Button disabled size="sm">
+    <Spinner data-icon />
+    Loading...
+  </Button>
+  <Button variant="outline" disabled size="sm">
+    <Spinner data-icon />
+    Please wait
+  </Button>
+  <Button variant="secondary" disabled size="sm">
+    <Spinner data-icon />
+    Processing
+  </Button>
+</div>

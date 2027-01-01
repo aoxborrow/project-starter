@@ -1,0 +1,15 @@
+---
+import { Button } from '@/components/ui/button';
+import { HamburgerMenu, HamburgerMenuItem } from '@/components/ui/hamburger-menu';
+---
+
+<div class="w-full max-w-[375px] self-start overflow-hidden border border-border">
+  <HamburgerMenu defaultOpen closeOnOutsideClick={false} triggerPosition="start" panel="inline" class="[--hamburger-menu-bar-height:4rem]" barClass="px-4" panelClass="px-4 pb-4">
+    <span slot="brand" class="flex h-8 w-[100px] items-center justify-center rounded-lg bg-muted text-muted-foreground">Slot area</span>
+    <Button slot="actions" size="sm">Sign up</Button>
+    <HamburgerMenuItem href="#features">Features</HamburgerMenuItem>
+    <HamburgerMenuItem href="#pricing">Pricing</HamburgerMenuItem>
+    <HamburgerMenuItem href="#blog-inline">Blog</HamburgerMenuItem>
+  </HamburgerMenu>
+  <p class="p-4 text-sm text-muted-foreground">The page content moves down while the menu is open.</p>
+</div>

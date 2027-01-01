@@ -1,0 +1,133 @@
+---
+import { NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+---
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem value="products">
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <div class="grid grid-cols-2 gap-2 w-[380px] p-2">
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Analytics</div>
+              <div class="line-clamp-2 text-muted-foreground">Real-time insights</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Automation</div>
+              <div class="line-clamp-2 text-muted-foreground">Workflow builders</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Security</div>
+              <div class="line-clamp-2 text-muted-foreground">Enterprise-grade</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Integrations</div>
+              <div class="line-clamp-2 text-muted-foreground">Connect tools</div>
+            </div>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem value="solutions">
+      <NavigationMenuTrigger>Solutions</NavigationMenuTrigger>
+      <NavigationMenuContent align="center">
+        <div class="grid grid-cols-2 gap-2 w-[380px] p-2">
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Startups</div>
+              <div class="line-clamp-2 text-muted-foreground">Move fast</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Enterprise</div>
+              <div class="line-clamp-2 text-muted-foreground">Scale securely</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Agencies</div>
+              <div class="line-clamp-2 text-muted-foreground">Client delivery</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">E-commerce</div>
+              <div class="line-clamp-2 text-muted-foreground">Sell online</div>
+            </div>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem value="resources">
+      <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+      <NavigationMenuContent align="center">
+        <div class="grid grid-cols-3 gap-2 w-[520px] p-2">
+          <NavigationMenuLink href="/docs">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Docs</div>
+              <div class="line-clamp-2 text-muted-foreground">Get started</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Blog</div>
+              <div class="line-clamp-2 text-muted-foreground">Latest updates</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Support</div>
+              <div class="line-clamp-2 text-muted-foreground">Get help</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Events</div>
+              <div class="line-clamp-2 text-muted-foreground">Upcoming webinars</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Guides</div>
+              <div class="line-clamp-2 text-muted-foreground">Best practices</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Contact</div>
+              <div class="line-clamp-2 text-muted-foreground">Talk to us</div>
+            </div>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem value="company">
+      <NavigationMenuTrigger>Company</NavigationMenuTrigger>
+      <NavigationMenuContent align="end">
+        <div class="w-[180px] p-2">
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">About</div>
+              <div class="line-clamp-2 text-muted-foreground">Our story</div>
+            </div>
+          </NavigationMenuLink>
+          <NavigationMenuLink href="#">
+            <div class="flex flex-col gap-1">
+              <div class="leading-none font-medium">Careers</div>
+              <div class="line-clamp-2 text-muted-foreground">Join the team</div>
+            </div>
+          </NavigationMenuLink>
+        </div>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuIndicator />
+  </NavigationMenuList>
+</NavigationMenu>

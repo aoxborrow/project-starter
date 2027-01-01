@@ -1,0 +1,17 @@
+---
+import { Button } from '@/components/ui/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+---
+
+<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button variant="outline">Custom positioning</Button>
+  </HoverCardTrigger>
+  <HoverCardContent
+    side="top"
+    sideOffset={8}
+    align="start"
+  >
+    Uses content-level positioning options.
+  </HoverCardContent>
+</HoverCard>

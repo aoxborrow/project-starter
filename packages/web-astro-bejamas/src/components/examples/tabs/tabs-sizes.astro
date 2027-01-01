@@ -1,0 +1,26 @@
+---
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+---
+
+<div class="space-y-4">
+  <Tabs defaultValue="sm-account">
+    <TabsList size="sm">
+      <TabsTrigger value="sm-account" class="text-xs px-2">Account</TabsTrigger>
+      <TabsTrigger value="sm-password" class="text-xs px-2">Password</TabsTrigger>
+    </TabsList>
+  </Tabs>
+
+  <Tabs defaultValue="md-account">
+    <TabsList size="default">
+      <TabsTrigger value="md-account">Account</TabsTrigger>
+      <TabsTrigger value="md-password">Password</TabsTrigger>
+    </TabsList>
+  </Tabs>
+
+  <Tabs defaultValue="lg-account">
+    <TabsList size="lg">
+      <TabsTrigger value="lg-account" class="text-base px-4">Account</TabsTrigger>
+      <TabsTrigger value="lg-password" class="text-base px-4">Password</TabsTrigger>
+    </TabsList>
+  </Tabs>
+</div>

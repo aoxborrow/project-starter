@@ -1,0 +1,13 @@
+---
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
+---
+
+<DropdownMenu defaultValue="pro">
+  <Button variant="outline" data-slot="dropdown-menu-trigger" class="">Plan</Button>
+  <DropdownMenuContent>
+    <DropdownMenuRadioItem value="starter">Starter</DropdownMenuRadioItem>
+    <DropdownMenuRadioItem value="pro">Pro</DropdownMenuRadioItem>
+    <DropdownMenuRadioItem value="team">Team</DropdownMenuRadioItem>
+  </DropdownMenuContent>
+</DropdownMenu>

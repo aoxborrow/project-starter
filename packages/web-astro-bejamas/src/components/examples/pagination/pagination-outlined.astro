@@ -1,0 +1,17 @@
+---
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationFirst, PaginationItem, PaginationLast, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+---
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationFirst href="#" text="" variant="outline" disabled /></PaginationItem>
+    <PaginationItem><PaginationPrevious href="#" text="" variant="outline" disabled /></PaginationItem>
+    <PaginationItem><PaginationLink href="#" variant="default" isActive>1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="#" variant="outline">2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="#" variant="outline">3</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationEllipsis /></PaginationItem>
+    <PaginationItem><PaginationLink href="#" variant="outline">10</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext href="#" text="" variant="outline" /></PaginationItem>
+    <PaginationItem><PaginationLast href="#" text="" variant="outline" /></PaginationItem>
+  </PaginationContent>
+</Pagination>

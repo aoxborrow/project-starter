@@ -1,0 +1,20 @@
+---
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from '@/components/ui/combobox';
+---
+
+<Combobox class="w-[200px]">
+  <ComboboxTrigger>
+    <ComboboxValue placeholder="Select country..." />
+  </ComboboxTrigger>
+  <ComboboxContent>
+    <ComboboxInput showTrigger={false} placeholder="Search countries..." />
+    <ComboboxList>
+      <ComboboxEmpty>No countries found.</ComboboxEmpty>
+      <ComboboxItem value="brazil" label="Brazil">Brazil</ComboboxItem>
+      <ComboboxItem value="canada" label="Canada">Canada</ComboboxItem>
+      <ComboboxItem value="france" label="France">France</ComboboxItem>
+      <ComboboxItem value="germany" label="Germany">Germany</ComboboxItem>
+      <ComboboxItem value="japan" label="Japan">Japan</ComboboxItem>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>

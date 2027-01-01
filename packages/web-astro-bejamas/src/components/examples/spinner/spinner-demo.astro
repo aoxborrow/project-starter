@@ -1,0 +1,13 @@
+---
+import { Item, ItemContent, ItemMedia, ItemTitle } from '@/components/ui/item';
+import { Spinner } from '@/components/ui/spinner';
+---
+
+<Item variant="muted" class="w-full max-w-xs">
+  <ItemMedia>
+    <Spinner />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle class="line-clamp-1">Submitting Contact Form...</ItemTitle>
+  </ItemContent>
+</Item>

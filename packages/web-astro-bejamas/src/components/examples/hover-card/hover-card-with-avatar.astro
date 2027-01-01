@@ -1,0 +1,25 @@
+---
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+---
+
+<HoverCard>
+  <HoverCardTrigger asChild>
+    <Button variant="link">@thom</Button>
+  </HoverCardTrigger>
+  <HoverCardContent class="flex w-72 gap-3 p-3">
+    <Avatar class="size-10 rounded-full">
+      <AvatarImage>
+        <img src="https://github.com/thomkrupa.png" alt="@thom" />
+      </AvatarImage>
+      <AvatarFallback>TK</AvatarFallback>
+    </Avatar>
+    <div class="space-y-1">
+      <div class="text-sm font-semibold leading-none">@thom</div>
+      <p class="text-muted-foreground text-sm">
+        Building design systems and UI tooling.
+      </p>
+    </div>
+  </HoverCardContent>
+</HoverCard>
