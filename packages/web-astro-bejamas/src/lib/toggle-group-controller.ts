@@ -66,6 +66,8 @@ function syncItemAttributes(
   item.dataset.size = itemSize;
   item.dataset.spacing = String(spacing);
 
+  // an item without a size or variant of its own was rendered with the default one's classes
+  item.classList.remove(...toggleVariants({ variant: 'default', size: 'default' }).split(/\s+/));
   for (const className of toggleVariants({
     variant: itemVariant,
     size: itemSize,

@@ -59,6 +59,8 @@ Write a list of classes as `class={cn(…)}`, with `cn` from `src/lib/utils.ts`.
 - These edits are made by hand. Keep them when you refresh these:
   - `dialog`'s close button gives its icon a size. bejamas/ui's has none, so the button doesn't show.
   - `SelectItem` shows the check on the chosen item, which bejamas/ui's never does.
+  - A toggle group's items take its `size` (in `src/lib/toggle-group-controller.ts`), where bejamas/ui's small ones stay as tall as the default.
+  - `Slider` takes a `max` of 0.
   - `Label`, `FieldGroup`, `Input` and `Textarea` write one `data-slot`, where bejamas/ui's write it twice when they are given one.
   - `Separator` gives its orientation only when it isn't decorative, and `NavigationMenuIndicator` is an `<li>`, as it sits in a `<ul>`. The build's HTML check fails bejamas/ui's.
   - `date`, `hamburger-menu`, `link-group`, `marquee` and `sticky-surface` have a `@stylebook` comment, which gives their category.

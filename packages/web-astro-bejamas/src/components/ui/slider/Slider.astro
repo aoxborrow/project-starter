@@ -179,7 +179,7 @@ const thumbCount = Array.isArray(resolvedValue) ? 2 : 1;
         root,
         createSlider(root, {
           min: Number(root.dataset.min) || 0,
-          max: Number(root.dataset.max) || 100,
+          max: Number(root.dataset.max ?? 100),
           step: Number(root.dataset.step) || 1,
           orientation: (root.dataset.orientation as 'horizontal' | 'vertical') || 'horizontal',
           disabled: root.dataset.disabled === 'true',
