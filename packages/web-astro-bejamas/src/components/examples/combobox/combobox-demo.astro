@@ -1,0 +1,17 @@
+---
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox';
+---
+
+<Combobox class="w-[200px]">
+  <ComboboxInput placeholder="Select framework..." showClear />
+  <ComboboxContent>
+    <ComboboxList>
+      <ComboboxEmpty>No results found.</ComboboxEmpty>
+      <ComboboxItem value="astro">Astro</ComboboxItem>
+      <ComboboxItem value="next">Next.js</ComboboxItem>
+      <ComboboxItem value="nuxt">Nuxt</ComboboxItem>
+      <ComboboxItem value="remix">Remix</ComboboxItem>
+      <ComboboxItem value="svelte">SvelteKit</ComboboxItem>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>

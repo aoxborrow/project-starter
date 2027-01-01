@@ -1,0 +1,25 @@
+---
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '@/components/ui/popover';
+---
+
+<Popover>
+  <PopoverTrigger variant="outline">Open form</PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Dimensions</PopoverTitle>
+      <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+    </PopoverHeader>
+    <div class="grid gap-2">
+      <div class="grid grid-cols-3 items-center gap-4">
+        <Label>Width</Label>
+        <Input class="col-span-2 h-8" value="100%" />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <Label>Height</Label>
+        <Input class="col-span-2 h-8" value="25px" />
+      </div>
+    </div>
+  </PopoverContent>
+</Popover>

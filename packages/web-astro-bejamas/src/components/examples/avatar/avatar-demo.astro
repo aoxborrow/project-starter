@@ -1,0 +1,22 @@
+---
+import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar';
+---
+
+<div class="flex flex-wrap items-center gap-4">
+  <Avatar>
+    <AvatarImage src="https://github.com/thomkrupa.png" alt="@thomkrupa" />
+    <AvatarFallback>TK</AvatarFallback>
+    <AvatarBadge />
+  </Avatar>
+  <AvatarGroup>
+    <Avatar>
+      <AvatarImage src="https://github.com/withastro.png" alt="@withastro" />
+      <AvatarFallback>WA</AvatarFallback>
+    </Avatar>
+    <Avatar>
+      <AvatarImage src="https://github.com/bejamas.png" alt="@bejamas" />
+      <AvatarFallback>BJ</AvatarFallback>
+    </Avatar>
+    <AvatarGroupCount>+2</AvatarGroupCount>
+  </AvatarGroup>
+</div>

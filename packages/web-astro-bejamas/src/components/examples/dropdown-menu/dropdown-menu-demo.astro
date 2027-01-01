@@ -1,0 +1,14 @@
+---
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+---
+
+<DropdownMenu defaultValue="pro">
+  <DropdownMenuTrigger variant="outline">Open</DropdownMenuTrigger>
+  <DropdownMenuContent align="start">
+    <DropdownMenuLabel>Plans</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuRadioItem value="starter">Starter</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="pro">Pro</DropdownMenuRadioItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>

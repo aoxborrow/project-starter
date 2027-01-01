@@ -15,6 +15,7 @@ import { createInterface } from 'node:readline/promises';
 const FLAVORS: Record<string, string[]> = {
   'nextjs': ['web-nextjs', 'backend', 'shared'],
   'astro': ['web-astro', 'edge', 'shared'],
+  'astro-bejamas': ['web-astro-bejamas', 'edge', 'shared'],
   'astro-react': ['web-astro-react', 'edge', 'shared'],
 };
 

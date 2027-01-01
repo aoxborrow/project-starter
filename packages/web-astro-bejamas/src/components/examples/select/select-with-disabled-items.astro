@@ -1,0 +1,14 @@
+---
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+---
+
+<Select class="w-[200px]" placeholder="Choose...">
+  <SelectTrigger>
+    <SelectValue placeholder="Choose..." />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="available">Available</SelectItem>
+    <SelectItem value="unavailable" disabled>Unavailable</SelectItem>
+    <SelectItem value="another">Another option</SelectItem>
+  </SelectContent>
+</Select>

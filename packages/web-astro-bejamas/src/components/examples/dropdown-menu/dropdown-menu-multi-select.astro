@@ -1,0 +1,13 @@
+---
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent } from '@/components/ui/dropdown-menu';
+---
+
+<DropdownMenu defaultValues={["email", "push"]} closeOnSelect={false}>
+  <Button variant="outline" data-slot="dropdown-menu-trigger" class="">Notifications</Button>
+  <DropdownMenuContent>
+    <DropdownMenuCheckboxItem value="email">Email</DropdownMenuCheckboxItem>
+    <DropdownMenuCheckboxItem value="sms">SMS</DropdownMenuCheckboxItem>
+    <DropdownMenuCheckboxItem value="push">Push</DropdownMenuCheckboxItem>
+  </DropdownMenuContent>
+</DropdownMenu>

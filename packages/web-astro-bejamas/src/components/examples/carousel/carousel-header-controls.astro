@@ -1,0 +1,18 @@
+---
+import { CarouselContent, CarouselNext, CarouselPrevious, CarouselRoot, CarouselSlide } from '@/components/ui/carousel';
+---
+
+<CarouselRoot aria-label="Featured cards" class="mx-auto max-w-sm space-y-4">
+  <header class="flex items-center justify-between gap-4">
+    <h3 class="font-semibold">Featured cards</h3>
+    <div class="flex gap-2">
+      <CarouselPrevious />
+      <CarouselNext />
+    </div>
+  </header>
+  <CarouselContent>
+    <CarouselSlide><div class="rounded-lg bg-muted p-6">Card 1</div></CarouselSlide>
+    <CarouselSlide><div class="rounded-lg bg-muted p-6">Card 2</div></CarouselSlide>
+    <CarouselSlide><div class="rounded-lg bg-muted p-6">Card 3</div></CarouselSlide>
+  </CarouselContent>
+</CarouselRoot>

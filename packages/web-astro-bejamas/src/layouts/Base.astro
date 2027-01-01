@@ -1,0 +1,28 @@
+---
+import '@/styles/globals.css';
+import { Font } from 'astro:assets';
+import { ALLOW_INDEXING } from '@/indexing';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'The new-project site.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | new-project` : 'new-project'}</title>
+    <meta name="description" content={description} />
+    {!ALLOW_INDEXING && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-sans" preload />
+  </head>
+  <body class="@container flex min-h-full flex-col antialiased">
+    <slot />
+  </body>
+</html>

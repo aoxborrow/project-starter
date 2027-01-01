@@ -1,0 +1,18 @@
+---
+import { Date } from '@/components/ui/date';
+import { Separator } from '@/components/ui/separator';
+---
+
+<div class="grid grid-cols-2 gap-4">
+  <div>Default:</div> <Date date="2025-06-13T12:00:00Z" />
+  <Separator class="col-span-2" />
+  <div>Short:</div> <Date date="2025-06-13T12:00:00Z" format="short" />
+  <Separator class="col-span-2" />
+  <div>Time:</div> <Date date="2025-06-13T12:00:00Z" format="time" />
+  <Separator class="col-span-2" />
+  <div>Full:</div> <Date date="2025-06-13T12:00:00Z" format="full" />
+  <Separator class="col-span-2" />
+  <div>Long:</div> <Date date="2025-06-13T12:00:00Z" format="long" />
+  <Separator class="col-span-2" />
+  <div>Long with time:</div> <Date date="2025-06-13T12:00:00Z" format="long" includeTime />
+</div>

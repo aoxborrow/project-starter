@@ -1,0 +1,21 @@
+---
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+---
+
+<div class="flex flex-col items-start gap-4 sm:flex-row">
+  <NativeSelect class="w-[180px]" size="sm">
+    <NativeSelectOption value="">Small (h-8)</NativeSelectOption>
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  </NativeSelect>
+  <NativeSelect class="w-[180px]" size="default">
+    <NativeSelectOption value="">Default (h-9)</NativeSelectOption>
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  </NativeSelect>
+  <NativeSelect class="w-[180px]" size="lg">
+    <NativeSelectOption value="">Large (h-10)</NativeSelectOption>
+    <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  </NativeSelect>
+</div>

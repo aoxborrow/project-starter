@@ -1,0 +1,13 @@
+---
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+---
+
+<Tooltip delay={1000}>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Hover with delay</Button>
+  </TooltipTrigger>
+  <TooltipContent>
+    <p>This tooltip appears after 1000ms</p>
+  </TooltipContent>
+</Tooltip>

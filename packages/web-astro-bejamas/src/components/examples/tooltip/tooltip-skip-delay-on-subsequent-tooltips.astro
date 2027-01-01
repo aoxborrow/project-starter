@@ -1,0 +1,31 @@
+---
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+---
+
+<div class="flex gap-2">
+  <Tooltip delay={500}>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Bold</Button>
+    </TooltipTrigger>
+    <TooltipContent>
+      <p>Bold (Ctrl+B)</p>
+    </TooltipContent>
+  </Tooltip>
+  <Tooltip delay={500}>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Italic</Button>
+    </TooltipTrigger>
+    <TooltipContent>
+      <p>Italic (Ctrl+I)</p>
+    </TooltipContent>
+  </Tooltip>
+  <Tooltip delay={500}>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Underline</Button>
+    </TooltipTrigger>
+    <TooltipContent>
+      <p>Underline (Ctrl+U)</p>
+    </TooltipContent>
+  </Tooltip>
+</div>

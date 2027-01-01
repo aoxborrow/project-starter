@@ -1,0 +1,30 @@
+---
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+---
+
+<Dialog>
+  <Button data-slot="dialog-trigger" class="">Open Nested Dialog</Button>
+  <DialogContent class="sm:max-w-lg">
+    <DialogHeader>
+      <DialogTitle>Nested Dialog</DialogTitle>
+      <DialogDescription>
+        Using websites and apps involves storing and retrieving information from your device, including cookies and other identifiers.
+      </DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <Button data-slot="dialog-close" class="mt-4" variant="outline">Close</Button>
+      <Dialog>
+        <Button data-slot="dialog-trigger" class="mt-4">Open Nested Dialog</Button>
+        <DialogContent class="sm:max-w-md border-red-800">
+          <DialogHeader>
+            <DialogTitle>Nested Dialog</DialogTitle>
+            <DialogDescription>
+              Using websites and apps involves storing and retrieving information from your device, including cookies and other identifiers.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>

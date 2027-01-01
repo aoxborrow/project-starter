@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+/* the scripts and the tests, whose class names no page renders */
+@source not '../../scripts';
+@source not '../../**/*.test.ts';
+/* the lint rules, whose class names no page renders */
+@source not '../../eslint';
+/* the components' stories and examples, which only /stylebook shows: src/stylebook/stylebook.css
+   has their classes, so one that only they use ships in no build. Globs, since Tailwind doesn't
+   take back a folder that is left out by name */
+@source not '../components/**/*.stories.ts';
+@source not '../components/examples/**/*.astro';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* the background too: the body is a @container (src/layouts/Base.astro), and a browser doesn't
+     spread the background of one to the rest of the window */
+  html {
+    @apply bg-background font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* a pointer on what can be clicked, which Tailwind leaves at the default arrow. In the base
+     layer, so a component that sets a cursor of its own (a menu item's cursor-default) keeps it */
+  :is(
+    button,
+    summary,
+    select,
+    label[for],
+    [role='button'],
+    [role='tab'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='radio'],
+    [role='option'],
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio']
+  ):not(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: pointer;
+  }
+}

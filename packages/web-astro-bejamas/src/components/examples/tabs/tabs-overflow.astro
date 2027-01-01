@@ -1,0 +1,22 @@
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+---
+
+<Tabs defaultValue="monday">
+  <TabsList class="w-full max-w-[20rem] justify-start overflow-x-auto whitespace-nowrap">
+    <TabsTrigger value="monday" class="shrink-0">Monday</TabsTrigger>
+    <TabsTrigger value="tuesday" class="shrink-0">Tuesday</TabsTrigger>
+    <TabsTrigger value="wednesday" class="shrink-0">Wednesday</TabsTrigger>
+    <TabsTrigger value="thursday" class="shrink-0">Thursday</TabsTrigger>
+    <TabsTrigger value="friday" class="shrink-0">Friday</TabsTrigger>
+    <TabsTrigger value="saturday" class="shrink-0">Saturday</TabsTrigger>
+    <TabsTrigger value="sunday" class="shrink-0">Sunday</TabsTrigger>
+  </TabsList>
+  <TabsContent value="monday">Monday content.</TabsContent>
+  <TabsContent value="tuesday">Tuesday content.</TabsContent>
+  <TabsContent value="wednesday">Wednesday content.</TabsContent>
+  <TabsContent value="thursday">Thursday content.</TabsContent>
+  <TabsContent value="friday">Friday content.</TabsContent>
+  <TabsContent value="saturday">Saturday content.</TabsContent>
+  <TabsContent value="sunday">Sunday content.</TabsContent>
+</Tabs>

@@ -17,6 +17,7 @@ const THEME = [
 // The files and folders that two packages have as copies, by their path in the first
 const COPIES: [from: string, to: string, files: string[]][] = [
   ['web-nextjs', 'web-astro', THEME],
+  ['web-nextjs', 'web-astro-bejamas', THEME],
   [
     'web-nextjs',
     'web-astro-react',
@@ -36,6 +37,34 @@ const COPIES: [from: string, to: string, files: string[]][] = [
       'scripts/ui-add.ts',
       'stylebook.test.ts',
       'vitest.setup.ts',
+    ],
+  ],
+  [
+    'web-astro',
+    'web-astro-bejamas',
+    [
+      'astro.config.ts',
+      'eslint',
+      'headers.test.ts',
+      'headers.ts',
+      'prettier.config.mjs',
+      'public',
+      'scripts/built-pages.test.ts',
+      'scripts/lighthouse.ts',
+      'scripts/page-weight.ts',
+      'src/components/ApiStatus.astro',
+      'src/components/Logo.astro',
+      'src/components/Logo.stories.ts',
+      'src/env.d.ts',
+      'src/layouts',
+      'src/lib/utils.ts',
+      'src/pages',
+      'src/speed-limits.ts',
+      'src/styles/globals.css',
+      'src/stylebook',
+      'stylebook.config.ts',
+      'stylebook.test.ts',
+      'tsconfig.json',
     ],
   ],
   [

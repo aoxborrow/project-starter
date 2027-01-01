@@ -1,0 +1,20 @@
+---
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+---
+
+<Tabs defaultValue="profile" orientation="vertical" class="w-full max-w-xl">
+  <TabsList class="min-w-40">
+    <TabsTrigger value="profile" class="justify-start px-3">Profile</TabsTrigger>
+    <TabsTrigger value="billing" class="justify-start px-3">Billing</TabsTrigger>
+    <TabsTrigger value="notifications" class="justify-start px-3">Notifications</TabsTrigger>
+  </TabsList>
+  <TabsContent value="profile" class="rounded-lg border p-4">
+    Profile settings content.
+  </TabsContent>
+  <TabsContent value="billing" class="rounded-lg border p-4">
+    Billing settings content.
+  </TabsContent>
+  <TabsContent value="notifications" class="rounded-lg border p-4">
+    Notifications settings content.
+  </TabsContent>
+</Tabs>

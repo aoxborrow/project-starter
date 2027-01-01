@@ -1,0 +1,15 @@
+---
+import { Button } from '@/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+---
+
+<Collapsible class="w-[350px] flex flex-col gap-2">
+  <CollapsibleTrigger asChild>
+    <Button variant="outline">Toggle with slide</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent animation="slide" class="pt-2">
+    <div class="rounded-md border px-4 py-2 text-sm">
+      This content animates panel height using CSS variables.
+    </div>
+  </CollapsibleContent>
+</Collapsible>

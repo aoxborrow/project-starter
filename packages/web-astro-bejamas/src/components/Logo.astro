@@ -1,0 +1,32 @@
+---
+import { cn } from '@/lib/utils';
+
+// the logo: the mark in the brand's color and the name beside it. The font size sets the size of
+// both, so a class such as text-2xl is all a use of it needs. The mark is a placeholder, and
+// public/icon.svg is the same drawing
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class={cn(
+    'inline-flex items-center gap-[0.35em] font-semibold tracking-tight text-foreground',
+    className
+  )}
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    class="size-[1.15em] shrink-0 text-primary"
+  >
+    <path
+      fill-rule="evenodd"
+      d="M5.25 0h13.5A5.25 5.25 0 0 1 24 5.25v13.5A5.25 5.25 0 0 1 18.75 24H5.25A5.25 5.25 0 0 1 0 18.75V5.25A5.25 5.25 0 0 1 5.25 0ZM12 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11Z"
+    ></path>
+  </svg>
+  new-project
+</span>

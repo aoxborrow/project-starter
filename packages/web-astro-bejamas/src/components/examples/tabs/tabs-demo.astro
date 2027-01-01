@@ -1,0 +1,65 @@
+---
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+---
+
+<Tabs defaultValue="overview" class="w-full max-w-[400px]">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+    <TabsTrigger value="reports">Reports</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">
+    <Card>
+      <CardHeader>
+        <CardTitle>Overview</CardTitle>
+        <CardDescription>
+          View key metrics and recent activity across active projects.
+        </CardDescription>
+      </CardHeader>
+      <CardContent class="text-sm text-muted-foreground">
+        You have 12 active projects and 3 pending tasks.
+      </CardContent>
+    </Card>
+  </TabsContent>
+  <TabsContent value="analytics">
+    <Card>
+      <CardHeader>
+        <CardTitle>Analytics</CardTitle>
+        <CardDescription>
+          Track engagement trends and performance over time.
+        </CardDescription>
+      </CardHeader>
+      <CardContent class="text-sm text-muted-foreground">
+        Page views are up 25% compared to last month.
+      </CardContent>
+    </Card>
+  </TabsContent>
+  <TabsContent value="reports">
+    <Card>
+      <CardHeader>
+        <CardTitle>Reports</CardTitle>
+        <CardDescription>
+          Generate detailed exports for sharing and analysis.
+        </CardDescription>
+      </CardHeader>
+      <CardContent class="text-sm text-muted-foreground">
+        You have 5 reports ready to export.
+      </CardContent>
+    </Card>
+  </TabsContent>
+  <TabsContent value="settings">
+    <Card>
+      <CardHeader>
+        <CardTitle>Settings</CardTitle>
+        <CardDescription>
+          Manage account preferences and personalization options.
+        </CardDescription>
+      </CardHeader>
+      <CardContent class="text-sm text-muted-foreground">
+        Configure notifications, security, and themes.
+      </CardContent>
+    </Card>
+  </TabsContent>
+</Tabs>

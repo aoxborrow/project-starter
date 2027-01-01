@@ -1,0 +1,199 @@
+/* the theme: the palettes, shadcn's variants and animations, and the tokens. src/styles/globals.css loads
+   it */
+@import 'tw-animate-css';
+@import 'bejamas/tailwind.css';
+
+/* the palettes (tailwind.colors.js), as utilities and as --color-<name>-<stop> variables */
+@config '../../tailwind.config.js';
+
+/* dark: applies under .dark, on <html> or on any element */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* each token is a color utility: --primary is bg-primary, --ui-700 is text-ui-700. The corners
+   are shadcn's scale: every rounded-* class is a multiple of --radius, so that one value sets
+   how round the whole site is */
+@theme inline {
+  --font-sans: var(--font-sans);
+  /* stock components name a heading font; the site has one family */
+  --font-heading: var(--font-sans);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ui-50: var(--ui-50);
+  --color-ui-100: var(--ui-100);
+  --color-ui-150: var(--ui-150);
+  --color-ui-200: var(--ui-200);
+  --color-ui-250: var(--ui-250);
+  --color-ui-300: var(--ui-300);
+  --color-ui-350: var(--ui-350);
+  --color-ui-400: var(--ui-400);
+  --color-ui-450: var(--ui-450);
+  --color-ui-500: var(--ui-500);
+  --color-ui-550: var(--ui-550);
+  --color-ui-600: var(--ui-600);
+  --color-ui-650: var(--ui-650);
+  --color-ui-700: var(--ui-700);
+  --color-ui-750: var(--ui-750);
+  --color-ui-800: var(--ui-800);
+  --color-ui-850: var(--ui-850);
+  --color-ui-900: var(--ui-900);
+  --color-ui-950: var(--ui-950);
+}
+
+/* the tokens. :root holds each one's light color and .dark its dark one, where that differs.
+   They are shadcn's own set and nothing more, at this site's colors, plus the ui-* scale.
+
+   ui-50 to ui-950 is the site's gray scale in a form that follows the theme: the same grays on
+   the light page and their dark counterparts on the dark one, so text, borders and fills
+   written in ui-* hold up in both. gray-* keeps its fixed colors, for what is dark in both
+   themes (a code panel).
+
+   background is the page, and card and popover sit on it: the same white in light, and each a
+   step lighter than the one under it in dark. primary is the brand's 650 on both pages,
+   under a white label */
+:root {
+  color-scheme: light;
+  /* shadcn's base corner, a little tighter than its stock 0.625rem. rounded-lg is this value
+     and the other steps scale from it (@theme inline, above) */
+  --radius: 0.5rem;
+  --ui-50: var(--color-gray-50);
+  --ui-100: var(--color-gray-100);
+  --ui-150: var(--color-gray-150);
+  --ui-200: var(--color-gray-200);
+  --ui-250: var(--color-gray-250);
+  --ui-300: var(--color-gray-300);
+  --ui-350: var(--color-gray-350);
+  --ui-400: var(--color-gray-400);
+  --ui-450: var(--color-gray-450);
+  --ui-500: var(--color-gray-500);
+  --ui-550: var(--color-gray-550);
+  --ui-600: var(--color-gray-600);
+  --ui-650: var(--color-gray-650);
+  --ui-700: var(--color-gray-700);
+  --ui-750: var(--color-gray-750);
+  --ui-800: var(--color-gray-800);
+  --ui-850: var(--color-gray-850);
+  --ui-900: var(--color-gray-900);
+  --ui-950: var(--color-gray-950);
+  --background: var(--color-white);
+  --foreground: var(--ui-700);
+  --card: var(--color-white);
+  --card-foreground: var(--ui-700);
+  --popover: var(--color-white);
+  --popover-foreground: var(--ui-700);
+  --primary: var(--color-primary-650);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--ui-100);
+  --secondary-foreground: var(--ui-800);
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--ui-500);
+  --accent: var(--ui-100);
+  --accent-foreground: var(--ui-900);
+  --destructive: var(--color-red-500);
+  --border: var(--ui-200);
+  --input: var(--ui-300);
+  /* a light gray focus ring, like stock shadcn's neutral theme */
+  --ring: var(--color-gray-350);
+  --chart-1: var(--primary);
+  --chart-2: var(--color-pink-600);
+  --chart-3: var(--color-emerald-600);
+  --chart-4: var(--color-amber-500);
+  --chart-5: var(--color-violet-500);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  color-scheme: dark;
+  --ui-50: var(--color-gray-900);
+  --ui-100: var(--color-gray-800);
+  --ui-150: var(--color-gray-800);
+  --ui-200: var(--color-gray-750);
+  --ui-250: var(--color-gray-750);
+  --ui-300: var(--color-gray-750);
+  --ui-350: var(--color-gray-650);
+  --ui-400: var(--color-gray-500);
+  --ui-450: var(--color-gray-450);
+  --ui-500: var(--color-gray-400);
+  --ui-550: var(--color-gray-350);
+  --ui-600: var(--color-gray-300);
+  --ui-650: var(--color-gray-250);
+  --ui-700: var(--color-gray-250);
+  --ui-750: var(--color-gray-200);
+  --ui-800: var(--color-gray-200);
+  --ui-850: var(--color-gray-150);
+  --ui-900: var(--color-gray-100);
+  --ui-950: var(--color-gray-50);
+  --background: var(--color-gray-900);
+  --card: var(--color-gray-850);
+  --popover: var(--color-gray-800);
+  --muted: var(--color-gray-800);
+  /* a step above the popover, as in stock shadcn's dark theme, so a highlighted menu item
+     shows */
+  --accent: var(--color-gray-750);
+  /* stock shadcn's dark input: a translucent white, so field edges and the switch's off track
+     show on every surface (page, card, popover) */
+  --input: color-mix(in oklab, var(--color-white) 15%, transparent);
+  --ring: var(--color-gray-650);
+}
+
+/* a token that names another (foreground is ui-700) takes its value where it is declared, so a
+   .dark below <html> declares them again, to read the dark grays */
+.dark:not(:root) {
+  --foreground: var(--ui-700);
+  --card-foreground: var(--ui-700);
+  --popover-foreground: var(--ui-700);
+  --secondary: var(--ui-100);
+  --secondary-foreground: var(--ui-800);
+  --muted-foreground: var(--ui-500);
+  --accent-foreground: var(--ui-900);
+  --border: var(--ui-200);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  color: var(--foreground);
+}

@@ -1,0 +1,17 @@
+---
+import { Button } from '@/components/ui/button';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+---
+
+<HoverCard delay={10} closeDelay={100}>
+  <HoverCardTrigger asChild>
+    <Button variant="link">@data-slot</Button>
+  </HoverCardTrigger>
+  <HoverCardContent class="flex w-64 flex-col gap-0.5">
+    <div class="font-semibold">@data-slot</div>
+    <div>Headless UI components for vanilla JavaScript.</div>
+    <div class="text-muted-foreground mt-1 text-xs">
+      Created by Bejamas in 2026
+    </div>
+  </HoverCardContent>
+</HoverCard>

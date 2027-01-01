@@ -1,0 +1,18 @@
+---
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+---
+
+<div class="flex items-center gap-4">
+  <Avatar size="sm">
+    <AvatarImage src="https://github.com/bejamas.png" alt="small" />
+    <AvatarFallback>SM</AvatarFallback>
+  </Avatar>
+  <Avatar>
+    <AvatarImage src="https://github.com/bejamas.png" alt="default" />
+    <AvatarFallback>MD</AvatarFallback>
+  </Avatar>
+  <Avatar size="lg">
+    <AvatarImage src="https://github.com/bejamas.png" alt="large" />
+    <AvatarFallback>LG</AvatarFallback>
+  </Avatar>
+</div>

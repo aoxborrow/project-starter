@@ -1,0 +1,38 @@
+---
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardMedia, CardTitle } from '@/components/ui/card';
+import { Date } from '@/components/ui/date';
+---
+
+<Card class="w-full max-w-sm">
+  <CardMedia class="m-1">
+    <img src="https://gradient.bejamas.com/presets/bejamas/marine.png" alt="Gradient Cover" class="w-full h-full object-cover" width="374" height="250" loading="lazy" />
+  </CardMedia>
+  <CardHeader>
+    <div class="flex items-center gap-2 justify-between">
+      <div class="*:data-[slot=avatar]:ring-background flex -space-x-2 *:data-[slot=avatar]:ring-2">
+        <Avatar>
+          <AvatarImage>
+            <img src="https://gradient.bejamas.com/presets/bejamas/marine.png" alt="grdient avatar" />
+          </AvatarImage>
+          <AvatarFallback>AW</AvatarFallback>
+        </Avatar>
+      </div>
+      <Date date="2025-08-24T12:00:00Z" class="text-sm text-muted-foreground" />
+    </div>
+  </CardHeader>
+  <CardContent class="space-y-4">
+    <CardTitle>Strong Foundations, Built to Scale</CardTitle>
+    <CardDescription>Like any enduring system, a scalable design system relies on clear structure, solid foundations, and careful layering over time.</CardDescription>
+    <Button variant="outline" as="a" href="#">Read more</Button>
+  </CardContent>
+  <CardFooter>
+    <p class="text-sm text-muted-foreground">Categories</p>
+    <div class="flex items-center gap-2">
+      <Badge variant="secondary">Marketing</Badge>
+      <Badge variant="secondary">UI Design</Badge>
+    </div>
+  </CardFooter>
+</Card>
